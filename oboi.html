@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор обоев — полосы, рулоны, раппорт и клей | СметаДом</title>
+  <meta name="description" content="Калькулятор обоев: периметр и высота, вычет окон и дверей, ширина и длина рулона, раппорт, число полос и рулонов, расход клея и стоимость.">
+  <meta property="og:title" content="Калькулятор обоев — полосы, рулоны, раппорт и клей | СметаДом">
+  <meta property="og:description" content="Калькулятор обоев: периметр и высота, вычет окон и дверей, ширина и длина рулона, раппорт, число полос и рулонов, расход клея и стоимость.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smetadom-online.ru/oboi.html">
+  <meta name="theme-color" content="#1E3A8A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: "#1E3A8A",
+            brandink: "#172554",
+            accent: "#F97316",
+            canvas: "#F3F5F8",
+            line: "#E4E8EF"
+          },
+          fontFamily: {
+            sans: ["Manrope", "Segoe UI", "sans-serif"]
+          },
+          boxShadow: {
+            card: "0 10px 30px rgba(23, 37, 84, 0.06)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: #F97316;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+    input[type="range"] { accent-color: #F97316; }
+    #print-receipt { display: none; }
+    @media print {
+      body > *:not(#print-receipt) { display: none !important; }
+      html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      #print-receipt {
+        display: block !important;
+        box-sizing: border-box;
+        padding: 20px;
+        color: #172554;
+        font-family: Manrope, "Segoe UI", sans-serif;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      #print-receipt h1 { margin: 2px 0 0; font-size: 18px; }
+      #print-receipt h2 { margin: 14px 0 8px; font-size: 14px; }
+      #print-receipt .print-head { display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid #1E3A8A; padding-bottom: 10px; }
+      #print-receipt .print-brand { display: flex; align-items: center; gap: 8px; color: #1E3A8A; font-weight: 800; }
+      #print-receipt table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      #print-receipt th, #print-receipt td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; vertical-align: top; }
+      #print-receipt th { background: #F3F5F8; }
+      #print-receipt .print-params td:last-child { text-align: right; font-weight: 700; }
+      #print-receipt .num { text-align: right; }
+      #print-receipt tfoot td { font-weight: 800; }
+      #print-receipt .print-foot { margin-top: 14px; font-size: 11px; color: #475569; }
+      @page { size: A4; margin: 15mm; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-slate-800 font-sans antialiased">
+  <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white shadow-sm">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1.2"></rect>
+            <rect x="13" y="3" width="8" height="8" rx="1.2"></rect>
+            <rect x="3" y="13" width="8" height="8" rx="1.2"></rect>
+            <rect x="13" y="13" width="8" height="8" rx="1.2"></rect>
+          </svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-sm font-extrabold tracking-tight text-brandink">СметаДом</span>
+          <span class="block text-xs text-slate-500">Калькуляторы ремонта</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-4 text-sm font-semibold text-slate-700 lg:flex" aria-label="Разделы">
+        <a class="nav-link hover:text-brand" href="plitka.html">Плитка</a>
+        <a class="nav-link hover:text-brand" href="laminat.html">Ламинат</a>
+        <a class="nav-link text-brand" href="oboi.html" aria-current="page">Обои</a>
+        <a class="nav-link hover:text-brand" href="shtukaturka.html">Штукатурка</a>
+        <a class="nav-link hover:text-brand" href="shpatlevka.html">Шпатлёвка</a>
+        <a class="nav-link hover:text-brand" href="kraska.html">Краска</a>
+      </nav>
+
+      <button id="clear-btn" type="button" class="no-print inline-flex rounded-xl border border-line bg-white px-3 py-2.5 text-sm font-bold text-brandink shadow-sm transition hover:border-brand/30 sm:px-4">
+        Очистить поля
+      </button>
+
+      <button id="menu-btn" type="button" class="no-print grid h-11 w-11 place-items-center rounded-xl border border-line bg-white text-brand lg:hidden" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="sr-only">Меню</span>
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-nav" class="hidden border-t border-line bg-white px-4 py-3 lg:hidden" aria-label="Разделы">
+      <div class="grid gap-1 text-base font-semibold">
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="plitka.html">Плитка</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="laminat.html">Ламинат</a>
+        <a class="rounded-xl bg-canvas px-3 py-3 text-brand" href="oboi.html" aria-current="page">Обои</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="shtukaturka.html">Штукатурка</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="shpatlevka.html">Шпатлёвка</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="kraska.html">Краска</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div class="mb-8 max-w-2xl">
+      <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+        Пересчёт сразу при вводе
+      </p>
+      <h1 class="text-3xl font-extrabold tracking-tight text-brandink sm:text-4xl">Калькулятор обоев</h1>
+      <p class="mt-3 text-lg leading-relaxed text-slate-600">Периметр или размеры комнаты, вычет окон и дверей, рулон и раппорт. Дробные числа можно вводить и с точкой, и с запятой.</p>
+    </div>
+
+    <div class="calc-grid grid items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
+      <form id="calc-form" class="sheet rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-7" autocomplete="off">
+        <fieldset>
+          <legend class="text-sm font-bold text-slate-500">Как задать комнату</legend>
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="mode" value="size" checked>
+              <span class="block rounded-2xl border border-line px-3 py-3.5 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">Длина и ширина</span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="mode" value="perimeter">
+              <span class="block rounded-2xl border border-line px-3 py-3.5 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">Периметр</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="mt-5 grid gap-4 sm:grid-cols-2" data-for-mode="size">
+          <label class="block">
+            <span class="mb-2 block whitespace-nowrap text-sm font-bold text-brandink">Длина комнаты, м</span>
+            <input id="room-length" class="field" inputmode="decimal" value="4,2">
+          </label>
+          <label class="block">
+            <span class="mb-2 block whitespace-nowrap text-sm font-bold text-brandink">Ширина комнаты, м</span>
+            <input id="room-width" class="field" inputmode="decimal" value="3,1">
+          </label>
+        </div>
+
+        <div class="mt-5 !hidden" data-for-mode="perimeter">
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Периметр, м</span>
+            <input id="room-perimeter" class="field" inputmode="decimal" value="14,6">
+          </label>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Высота потолков, м</span>
+            <input id="height" class="field" inputmode="decimal" value="2,7">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Окна и двери, м²</span>
+            <input id="openings" class="field" inputmode="decimal" value="3,2">
+          </label>
+        </div>
+
+        <fieldset class="mt-6">
+          <legend class="text-sm font-bold text-slate-500">Ширина рулона</legend>
+          <div class="mt-3 grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="roll-width" value="0.53" checked>
+              <span class="block rounded-2xl border border-line px-2 py-3 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">0,53 м</span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="roll-width" value="1.06">
+              <span class="block rounded-2xl border border-line px-2 py-3 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">1,06 м</span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="roll-width" value="custom">
+              <span class="block rounded-2xl border border-line px-2 py-3 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">Своя</span>
+            </label>
+          </div>
+          <label id="custom-width-wrap" class="mt-3 hidden">
+            <span class="mb-2 block text-sm font-bold text-brandink">Своя ширина, м</span>
+            <input id="custom-width" class="field" inputmode="decimal" value="0,7">
+          </label>
+        </fieldset>
+
+        <fieldset class="mt-6">
+          <legend class="text-sm font-bold text-slate-500">Длина рулона</legend>
+          <div class="mt-3 grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="roll-length" value="10.05" checked>
+              <span class="block rounded-2xl border border-line px-2 py-3 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">10,05 м</span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="roll-length" value="25">
+              <span class="block rounded-2xl border border-line px-2 py-3 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">25 м</span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="roll-length" value="custom">
+              <span class="block rounded-2xl border border-line px-2 py-3 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">Своя</span>
+            </label>
+          </div>
+          <label id="custom-length-wrap" class="mt-3 hidden">
+            <span class="mb-2 block text-sm font-bold text-brandink">Своя длина, м</span>
+            <input id="custom-length" class="field" inputmode="decimal" value="15">
+          </label>
+        </fieldset>
+
+        <div class="mt-6 rounded-2xl bg-canvas p-4">
+          <div class="flex items-center justify-between gap-3">
+            <label for="rapport" class="text-sm font-bold text-brandink">Раппорт, см</label>
+            <input id="rapport" class="w-24 rounded-xl border border-line bg-white px-3 py-2 text-right text-lg font-extrabold text-brandink outline-none focus:border-brand" inputmode="decimal" value="0">
+          </div>
+          <input id="rapport-range" class="mt-4 w-full" type="range" min="0" max="64" step="1" value="0" aria-label="Раппорт в сантиметрах">
+          <p class="mt-2 text-xs text-slate-500">0 — рисунок не подгоняется. Максимум 64 см.</p>
+        </div>
+
+        <label class="mt-4 block">
+          <span class="mb-2 block text-sm font-bold text-brandink">Припуск на подрезку, см</span>
+          <input id="trim" class="field" inputmode="decimal" value="10">
+        </label>
+
+        <label class="mt-4 block">
+          <span class="mb-2 block text-sm font-bold text-brandink">Цена за рулон, ₽</span>
+          <input id="price" class="field" inputmode="decimal" placeholder="необязательно">
+        </label>
+
+        <p id="calc-note" class="mt-5 text-sm leading-relaxed text-slate-500">Полоса длиннее высоты на припуск и, если задан раппорт, округляется вверх до целого шага рисунка. Клей: 250 г на 6 стандартных рулонов 0,53 × 10,05 м, пересчёт по площади стен. Рулоны округляются вверх.</p>
+        <p id="form-error" class="mt-3 hidden rounded-2xl bg-orange-50 px-4 py-3 text-sm font-semibold text-orange-800" role="alert"></p>
+      </form>
+
+      <aside class="sheet space-y-4 lg:sticky lg:top-24">
+        <section class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-6">
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <h2 class="text-lg font-extrabold text-brandink">Развёртка стен</h2>
+            <span id="scheme-label" class="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-accent">0,53 м · раппорт 0</span>
+          </div>
+          <div id="scheme" class="overflow-hidden rounded-2xl bg-canvas"></div>
+          <p id="scheme-caption" class="mt-3 text-sm text-slate-500">Вертикальные полосы — ширина рулона. Оранжевая штриховка — окна и двери.</p>
+        </section>
+
+        <section class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-6" aria-live="polite">
+          <h2 class="text-lg font-extrabold text-brandink">Смета</h2>
+          <dl id="results" class="mt-4 grid grid-cols-2 gap-3"></dl>
+          <button id="print-btn" type="button" class="no-print mt-5 inline-flex w-full items-center justify-center rounded-2xl bg-accent px-5 py-4 text-base font-bold text-white transition hover:bg-orange-600">
+            Распечатать смету
+          </button>
+        </section>
+      </aside>
+    </div>
+
+    <section class="no-print mt-12 space-y-6">
+      <article class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-8">
+        <h2 class="text-2xl font-extrabold tracking-tight text-brandink">Полезная инструкция по расчёту</h2>
+        <p class="mt-4 leading-relaxed text-slate-600">Обои считают не по площади пола, а по стенам. Комнату задают длиной и шириной либо сразу периметром. Для помещения 4,2 × 3,1 м периметр равен 14,6 м. Эту величину умножают на высоту потолков и вычитают окна и двери. При высоте 2,7 м полная площадь стен равна 39,42 м². Если проёмы занимают 3,2 м², к оклейке остаётся 36,22 м². Проёмы лучше сложить заранее: дверь, одно окно и балконный блок часто дают как раз несколько квадратных метров.</p>
+        <h3 class="mt-6 text-lg font-extrabold text-brandink">Полосы и длина одной полосы</h3>
+        <p class="mt-3 leading-relaxed text-slate-600">Число полос зависит от чистой площади стен, ширины рулона и высоты. Стандартная ширина — 0,53 м или 1,06 м, метровые обои можно указать своим значением. Полоса должна быть длиннее потолка: калькулятор добавляет припуск на подрезку, по умолчанию 10 см. При высоте 2,7 м полоса без рисунка получается 2,8 м. Если раппорт равен нулю, рисунок не подгоняют. Если раппорт задан, длину полосы округляют вверх до целого шага рисунка. Раппорт больше 64 см калькулятор не принимает: такие обои лучше считать по паспорту производителя.</p>
+        <h3 class="mt-6 text-lg font-extrabold text-brandink">Сколько полос выходит из рулона</h3>
+        <p class="mt-3 leading-relaxed text-slate-600">Длину рулона делят на длину полосы и берут только целые полосы. Из рулона 10,05 м при полосе 2,8 м выходит 3 целые полосы, остаток короче новой полосы и в расчёт не идёт. Рулон 25 м даёт больше полос, но правило то же. Затем нужное число полос делят на число полос из одного рулона и округляют вверх. Нельзя купить часть рулона, а короткий остаток редко закрывает целую стену. Подгонка рисунка почти всегда уменьшает число полос из рулона, поэтому раппорт важно указать до покупки.</p>
+        <h3 class="mt-6 text-lg font-extrabold text-brandink">Клей и проверка перед заказом</h3>
+        <p class="mt-3 leading-relaxed text-slate-600">Клей считается по чистой площади стен. Ориентир — пачка 250 г на 6 стандартных рулонов 0,53 × 10,05 м, расход пересчитывается пропорционально площади. Калькулятор показывает граммы и число пачек с округлением вверх. Фактический расход зависит от основы: флизелин, винил и стеклообои просят разный клей, это написано на пачке. Схема показывает развёртку стен и ширину полос условно. Перед заказом сверьте ширину, длину, раппорт и номер партии. Рулоны одной партии лучше брать сразу: допечатка позже может отличаться оттенком.</p>
+        <h3 class="mt-6 text-lg font-extrabold text-brandink">Что проверить до покупки</h3>
+        <p class="mt-3 leading-relaxed text-slate-600">Перед заказом измерьте высоту в нескольких точках: потолок редко бывает идеально ровным, и полоса должна перекрывать самый высокий участок плюс припуск. Если стены разной высоты, расчёт лучше вести по большей. Широкий рулон 1,06 м уменьшает число стыков, но требует ровной стены и аккуратной подгонки рисунка. Узкий рулон 0,53 м проще клеить одному человеку, зато полос получается больше. Для комнаты с аркой, нишей или скошенным потолком запас рулонов лучше увеличить вручную: калькулятор считает прямоугольную развёртку и не знает сложной геометрии. После расчёта сравните число рулонов с площадью на этикетке, чтобы не перепутать длину 10,05 м и 25 м.</p>
+      </article>
+
+      <section class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-8">
+        <h2 class="text-2xl font-extrabold tracking-tight text-brandink">Частые вопросы</h2>
+        <div class="mt-5 space-y-4">
+          <div>
+            <h3 class="font-extrabold text-brandink">Зачем вычитать окна и двери?</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">Обои не клеят на проёмы. Площадь окон и дверей вычитается из площади стен, и от остатка считается число полос.</p>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandink">Как раппорт влияет на число рулонов?</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">Раппорт увеличивает длину полосы до целого шага рисунка. Из рулона выходит меньше целых полос, поэтому рулонов может понадобиться больше.</p>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandink">Почему из рулона берут только целые полосы?</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">Остаток короче высоты с припуском нельзя использовать как полноценную полосу. Поэтому число полос из рулона округляется вниз.</p>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandink">Как считается обойный клей?</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">Ориентир — 250 г на 6 рулонов 0,53 × 10,05 м. Расход пересчитывается по площади стен и показывается в граммах и пачках.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Зачем вычитать окна и двери?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Обои не клеят на проёмы. Площадь окон и дверей вычитается из площади стен, и от остатка считается число полос."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как раппорт влияет на число рулонов?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Раппорт увеличивает длину полосы до целого шага рисунка. Из рулона выходит меньше целых полос, поэтому рулонов может понадобиться больше."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Почему из рулона берут только целые полосы?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Остаток короче высоты с припуском нельзя использовать как полноценную полосу. Поэтому число полос из рулона округляется вниз."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как считается обойный клей?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ориентир — 250 г на 6 рулонов 0,53 × 10,05 м. Расход пересчитывается по площади стен и показывается в граммах и пачках."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <div id="print-receipt"></div>
+
+  <footer class="bg-brandink text-blue-100">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr]">
+      <div>
+        <p class="text-lg font-extrabold text-white">СметаДом</p>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-blue-200">Калькулятор ремонта и стройматериалов: плитка, ламинат, обои, штукатурка, шпатлёвка, краска.</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-2 text-sm font-semibold" aria-label="Подвал">
+        <a class="hover:text-white" href="plitka.html">Плитка</a>
+        <a class="hover:text-white" href="laminat.html">Ламинат</a>
+        <a class="hover:text-white" href="oboi.html">Обои</a>
+        <a class="hover:text-white" href="shtukaturka.html">Штукатурка</a>
+        <a class="hover:text-white" href="shpatlevka.html">Шпатлёвка</a>
+        <a class="hover:text-white" href="kraska.html">Краска</a>
+      </nav>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="mx-auto max-w-6xl px-4 py-4 text-xs leading-relaxed text-blue-300 sm:px-6">
+        Расчёты носят справочный характер и не являются коммерческим предложением или проектной документацией. Нормы расхода, геометрия помещения и фактический бой материала могут отличаться. Перед закупкой сверяйте результат с инструкцией производителя и обмером на объекте.
+        <span class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="text-white">© 2026 СметаДом. Все права защищены.</span>
+          <a class="inline-block text-white underline decoration-white/40 underline-offset-2 hover:decoration-white" href="privacy.html">Политика конфиденциальности и соглашение</a>
+        </span>
+      </p>
+    </div>
+  </footer>
+
+  <style>
+    .field {
+      width: 100%;
+      border-radius: 1rem;
+      border: 1px solid #E4E8EF;
+      background: #fff;
+      padding: 0.9rem 1rem;
+      font-size: 1.125rem;
+      line-height: 1.4;
+      font-weight: 700;
+      color: #172554;
+      outline: none;
+    }
+    .field:focus { border-color: #1E3A8A; }
+    .field::placeholder { color: #94a3b8; font-weight: 600; }
+  </style>
+
+  <script>
+    const STANDARD_ROLL_AREA = 0.53 * 10.05;
+    const GLUE_PACK_G = 250;
+    const GLUE_PACK_ROLLS = 6;
+
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileNav = document.getElementById("mobile-nav");
+    menuBtn.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("hidden") === false;
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    const form = document.getElementById("calc-form");
+    const scheme = document.getElementById("scheme");
+    const results = document.getElementById("results");
+    const errorBox = document.getElementById("form-error");
+    const rapportInput = document.getElementById("rapport");
+    const rapportRange = document.getElementById("rapport-range");
+
+    const areaFormat = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const intFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
+
+    function parseNum(raw) {
+      const source = String(raw ?? "").trim().replace(/\s+/g, "").replace(/,/g, ".");
+      if (!source || source === "-" || source === "." || source === "-.") return null;
+      if (!/^-?\d+(\.\d*)?$|^-?\.\d+$/.test(source)) return null;
+      const value = Number(source);
+      return Number.isFinite(value) ? value : null;
+    }
+
+    function checked(name) {
+      return form.querySelector(`input[name="${name}"]:checked`).value;
+    }
+
+    function num(value) {
+      return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(value);
+    }
+
+    function money(value) {
+      const digits = Math.abs(value - Math.round(value)) < 0.001 ? 0 : 2;
+      return new Intl.NumberFormat("ru-RU", {
+        style: "currency",
+        currency: "RUB",
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      }).format(value);
+    }
+
+    function ceilUnits(value) {
+      if (!Number.isFinite(value) || value <= 0) return 0;
+      return Math.ceil(value - 1e-9);
+    }
+
+    function readState() {
+      const mode = checked("mode");
+      const widthChoice = checked("roll-width");
+      const lengthChoice = checked("roll-length");
+      const openingsRaw = document.getElementById("openings").value.trim();
+      const priceRaw = document.getElementById("price").value.trim();
+      const length = parseNum(document.getElementById("room-length").value);
+      const width = parseNum(document.getElementById("room-width").value);
+      const perimeterInput = parseNum(document.getElementById("room-perimeter").value);
+      return {
+        mode,
+        length,
+        width,
+        perimeter: mode === "size" && length !== null && width !== null ? 2 * (length + width) : perimeterInput,
+        height: parseNum(document.getElementById("height").value),
+        openings: openingsRaw === "" ? 0 : parseNum(openingsRaw),
+        rollWidth: widthChoice === "custom" ? parseNum(document.getElementById("custom-width").value) : Number(widthChoice),
+        rollLength: lengthChoice === "custom" ? parseNum(document.getElementById("custom-length").value) : Number(lengthChoice),
+        widthChoice,
+        lengthChoice,
+        rapport: parseNum(rapportInput.value),
+        trim: parseNum(document.getElementById("trim").value),
+        priceRaw,
+        price: priceRaw === "" ? null : parseNum(priceRaw)
+      };
+    }
+
+    function validate(state) {
+      if (state.mode === "size") {
+        if (state.length === null || state.width === null) return "Проверьте длину и ширину: нужна цифра, точка или запятая.";
+        if (state.length <= 0 || state.width <= 0) return "Длина и ширина комнаты должны быть больше нуля.";
+      } else if (state.perimeter === null || state.perimeter <= 0) {
+        return "Периметр комнаты должен быть больше нуля.";
+      }
+      if (state.height === null || state.height <= 0) return "Высота потолков должна быть больше нуля.";
+      if (state.openings === null || state.openings < 0) return "Площадь окон и дверей не может быть отрицательной.";
+      if (state.rollWidth === null || state.rollWidth <= 0) return "Ширина рулона должна быть больше нуля.";
+      if (state.rollLength === null || state.rollLength <= 0) return "Длина рулона должна быть больше нуля.";
+      if (state.rapport === null || state.rapport < 0 || state.rapport > 64) return "Раппорт укажите от 0 до 64 см.";
+      if (state.trim === null || state.trim < 0) return "Припуск на подрезку не может быть отрицательным.";
+      if (state.priceRaw !== "" && (state.price === null || state.price < 0)) return "Цену введите числом или оставьте поле пустым.";
+      const stripLength = stripLengthOf(state);
+      if (stripLength > state.rollLength + 1e-9) return "Полоса с припуском и раппортом длиннее рулона. Увеличьте длину рулона или уменьшите высоту.";
+      return "";
+    }
+
+    function stripLengthOf(state) {
+      const base = state.height + state.trim / 100;
+      if (state.rapport <= 0) return base;
+      const rapportM = state.rapport / 100;
+      return Math.ceil(base / rapportM - 1e-9) * rapportM;
+    }
+
+    function calculate(state) {
+      const gross = state.perimeter * state.height;
+      const net = Math.max(0, gross - state.openings);
+      const stripLength = stripLengthOf(state);
+      const strips = ceilUnits(net / (state.rollWidth * state.height));
+      const stripsPerRoll = Math.floor(state.rollLength / stripLength + 1e-9);
+      const rolls = stripsPerRoll > 0 ? ceilUnits(strips / stripsPerRoll) : 0;
+      const glueGrams = net * (GLUE_PACK_G / GLUE_PACK_ROLLS) / STANDARD_ROLL_AREA;
+      const gluePacks = ceilUnits(glueGrams / GLUE_PACK_G);
+      const total = state.price === null ? null : rolls * state.price;
+      const totalNote = state.price === null ? "Цена не указана" : `${intFormat.format(rolls)} рул. × ${money(state.price)}`;
+      return { gross, net, stripLength, strips, stripsPerRoll, rolls, glueGrams, gluePacks, total, totalNote, overcut: state.openings > gross };
+    }
+
+    function drawScheme(state, result) {
+      const width = 640;
+      const height = 380;
+      const pad = 24;
+      const roomW = state.perimeter;
+      const roomH = state.height;
+      const maxW = width - pad * 2;
+      const maxH = height - pad * 2 - 8;
+      const scale = Math.min(maxW / roomW, maxH / roomH);
+      const rw = roomW * scale;
+      const rh = roomH * scale;
+      const x = (width - rw) / 2;
+      const y = 16 + (maxH - rh) / 2;
+      let step = Math.max(state.rollWidth * scale, 3);
+      if (rw / step > 48) step = rw / 48;
+      const lines = [];
+      for (let px = x; px <= x + rw + 0.2; px += step) {
+        lines.push(`M${px.toFixed(2)} ${y.toFixed(2)} V${(y + rh).toFixed(2)}`);
+      }
+      if (state.rapport > 0) {
+        let stepY = Math.max((state.rapport / 100) * scale, 6);
+        if (rh / stepY > 24) stepY = rh / 24;
+        for (let py = y; py <= y + rh + 0.2; py += stepY) {
+          lines.push(`M${x.toFixed(2)} ${py.toFixed(2)} H${(x + rw).toFixed(2)}`);
+        }
+      }
+
+      let opening = "";
+      if (state.openings > 0 && result.gross > 0) {
+        const ratio = Math.min(1, state.openings / result.gross);
+        const areaPx = ratio * rw * rh;
+        let oh = rh * 0.62;
+        let ow = areaPx / oh;
+        if (ow > rw * 0.7) {
+          ow = rw * 0.7;
+          oh = areaPx / ow;
+        }
+        const ox = x + (rw - ow) / 2;
+        const oy = y + rh - oh;
+        opening = `<rect x="${ox.toFixed(2)}" y="${oy.toFixed(2)}" width="${ow.toFixed(2)}" height="${oh.toFixed(2)}" fill="url(#hatch)" stroke="#F97316" stroke-width="2"></rect>`;
+      }
+
+      scheme.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full" role="img" aria-label="Развёртка стен с полосами обоев">
+          <defs>
+            <clipPath id="wall-clip"><rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${rw.toFixed(2)}" height="${rh.toFixed(2)}" rx="10"></rect></clipPath>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="8" height="8" fill="#fff"></rect>
+              <path d="M0 0 H8" stroke="#FDBA74" stroke-width="3"></path>
+            </pattern>
+          </defs>
+          <rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${rw.toFixed(2)}" height="${rh.toFixed(2)}" rx="10" fill="#fff" stroke="#E4E8EF" stroke-width="2"></rect>
+          <g clip-path="url(#wall-clip)">
+            <path d="${lines.join(" ")}" fill="none" stroke="#1E3A8A" stroke-opacity="0.28" stroke-width="1.15"></path>
+          </g>
+          ${opening}
+        </svg>`;
+    }
+
+    function card(label, value, note, wide) {
+      return `<div class="${wide ? "col-span-2" : ""} rounded-2xl bg-canvas px-4 py-3">
+        <dt class="text-sm text-slate-500">${label}</dt>
+        <dd class="mt-1 text-2xl font-extrabold tracking-tight text-brandink">${value}</dd>
+        ${note ? `<dd class="mt-1 text-xs font-semibold text-slate-500">${note}</dd>` : ""}
+      </div>`;
+    }
+
+    function render() {
+      const state = readState();
+      document.querySelectorAll("[data-for-mode]").forEach((node) => {
+        node.classList.toggle("!hidden", node.dataset.forMode !== state.mode);
+      });
+      document.getElementById("custom-width-wrap").classList.toggle("hidden", state.widthChoice !== "custom");
+      document.getElementById("custom-length-wrap").classList.toggle("hidden", state.lengthChoice !== "custom");
+      document.getElementById("scheme-label").textContent = `${state.rollWidth ? num(state.rollWidth) : "—"} м · раппорт ${state.rapport === null ? "—" : num(state.rapport)}`;
+
+      const message = validate(state);
+      errorBox.classList.toggle("hidden", !message);
+      errorBox.textContent = message;
+      if (message) {
+        scheme.innerHTML = `<div class="grid min-h-48 place-items-center px-6 py-10 text-center text-sm font-semibold text-slate-500">Схема появится, когда размеры будут числами больше нуля.</div>`;
+        results.innerHTML = card("Смета", "—", "Исправьте сообщение слева", true);
+        document.getElementById("scheme-caption").textContent = "Полосы строятся по периметру и ширине рулона.";
+        return;
+      }
+
+      const result = calculate(state);
+      drawScheme(state, result);
+      document.getElementById("scheme-caption").textContent = result.overcut
+        ? "Проёмы больше площади стен, полосы не нужны."
+        : `Стены: периметр ${areaFormat.format(state.perimeter)} м, высота ${areaFormat.format(state.height)} м. Оранжевая штриховка — окна и двери.`;
+
+      const totalValue = result.total === null ? "—" : money(result.total);
+      results.innerHTML = [
+        card("Полос", intFormat.format(result.strips), result.overcut ? "проёмы перекрыли стены" : `чистые стены ${areaFormat.format(result.net)} м²`),
+        card("Полос из рулона", intFormat.format(result.stripsPerRoll), `полоса ${areaFormat.format(result.stripLength)} м с припуском и раппортом`),
+        card("Рулонов", intFormat.format(result.rolls), "округление вверх"),
+        card("Клей", `${intFormat.format(Math.round(result.glueGrams))} г`, `${intFormat.format(result.gluePacks)} пач. по ${GLUE_PACK_G} г`),
+        card("Итого", totalValue, result.totalNote, true)
+      ].join("");
+    }
+
+    rapportRange.addEventListener("input", () => {
+      rapportInput.value = rapportRange.value;
+      render();
+    });
+    rapportInput.addEventListener("input", () => {
+      const value = parseNum(rapportInput.value);
+      if (value !== null) rapportRange.value = String(Math.min(64, Math.max(0, value)));
+    });
+    function readTransferredRoom() {
+      const params = new URLSearchParams(location.search);
+      const fromUrl = {
+        length: Number(params.get("l")),
+        width: Number(params.get("w")),
+        height: Number(params.get("h"))
+      };
+      if (fromUrl.length > 0 && fromUrl.width > 0) return fromUrl;
+      try {
+        const saved = JSON.parse(localStorage.getItem("smetadom-room") || "null");
+        if (saved && saved.length > 0 && saved.width > 0) return saved;
+      } catch (error) {}
+      return null;
+    }
+
+    function comma(value) {
+      return String(Math.round(value * 1000) / 1000).replace(".", ",");
+    }
+
+    function applyTransferredRoom() {
+      const room = readTransferredRoom();
+      if (!room) return;
+      const sizeMode = form.querySelector('input[name="mode"][value="size"]');
+      if (sizeMode) sizeMode.checked = true;
+      document.getElementById("room-length").value = comma(room.length);
+      document.getElementById("room-width").value = comma(room.width);
+      document.getElementById("room-perimeter").value = comma(2 * (room.length + room.width));
+      if (room.height > 0) document.getElementById("height").value = comma(room.height);
+      document.getElementById("openings").value = "0";
+    }
+
+    form.addEventListener("input", render);
+    function receiptHtml(title, params, rows, total, showSum) {
+      const date = new Date().toLocaleDateString("ru-RU");
+      const paramHtml = params.map((item) => `<tr><td>${item[0]}</td><td>${item[1]}</td></tr>`).join("");
+      const rowHtml = rows.map((row) => `<tr><td>${row[0]}</td><td class="num">${row[1]}</td><td>${row[2]}</td>${showSum ? `<td class="num">${row[3] || "—"}</td>` : ""}</tr>`).join("");
+      const sumHead = showSum ? `<th class="num">Сумма</th>` : "";
+      const sumFoot = showSum ? `<td class="num">${total}</td>` : "";
+      return `<div class="print-head"><div><div class="print-brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1E3A8A" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.2"></rect><rect x="13" y="3" width="8" height="8" rx="1.2"></rect><rect x="3" y="13" width="8" height="8" rx="1.2"></rect><rect x="13" y="13" width="8" height="8" rx="1.2"></rect></svg>СметаДом</div><h1>${title}</h1></div><div>Дата расчёта<br><strong>${date}</strong></div></div><h2>Исходные параметры</h2><table class="print-params"><thead><tr><th>Параметр</th><th>Значение</th></tr></thead><tbody>${paramHtml}</tbody></table><h2>Спецификация материалов и бюджет</h2><table><thead><tr><th>Наименование</th><th class="num">Количество</th><th>Ед. измерения</th>${sumHead}</tr></thead><tbody>${rowHtml}</tbody><tfoot><tr><td colspan="3">Итого</td>${sumFoot}</tr></tfoot></table><p class="print-foot">Расчёт выполнен на сайте СметаДом. Рекомендуется сверять расход с инструкцией производителя.</p>`;
+    }
+
+    function fillPrintReceipt() {
+      const receipt = document.getElementById("print-receipt");
+      const state = readState();
+      const message = validate(state);
+      if (message) {
+        receipt.innerHTML = receiptHtml("Калькулятор обоев", [["Статус", "Расчёт не завершён"]], [["Проверьте исходные данные", "—", "—", "—"]], "—", false);
+        return;
+      }
+      const result = calculate(state);
+      const params = [
+        ["Периметр", `${areaFormat.format(state.perimeter)} м`],
+        ["Высота", `${num(state.height)} м`],
+        ["Проёмы", `${num(state.openings)} м²`],
+        ["Рулон", `${num(state.rollWidth)} × ${num(state.rollLength)} м`],
+        ["Раппорт", `${num(state.rapport)} см`],
+        ["Припуск", `${num(state.trim)} см`]
+      ];
+      if (state.mode === "size") params.unshift(["Длина × ширина", `${num(state.length)} × ${num(state.width)} м`]);
+      receipt.innerHTML = receiptHtml("Калькулятор обоев", params, [
+        ["Полосы", intFormat.format(result.strips), "шт.", "—"],
+        ["Рулоны", intFormat.format(result.rolls), "рул.", result.total === null ? "—" : money(result.total)],
+        ["Обойный клей", intFormat.format(Math.round(result.glueGrams)), "г", "—"],
+        ["Пачки клея", intFormat.format(result.gluePacks), "пач.", "—"]
+      ], result.total === null ? "—" : money(result.total), result.total !== null);
+    }
+
+    document.getElementById("print-btn").addEventListener("click", () => {
+      fillPrintReceipt();
+      window.print();
+    });
+    window.addEventListener("beforeprint", fillPrintReceipt);
+    document.getElementById("clear-btn").addEventListener("click", () => {
+      form.querySelectorAll("input").forEach((input) => {
+        if (input.type === "radio" || input.type === "checkbox") return;
+        if (input.type === "range") {
+          input.value = Number(input.min) > 0 ? input.min : "0";
+          return;
+        }
+        input.value = "0";
+      });
+      render();
+    });
+    applyTransferredRoom();
+    render();
+  </script>
+</body>
+</html>

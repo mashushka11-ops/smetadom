@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Политика конфиденциальности и пользовательское соглашение | СметаДом</title>
+  <meta name="description" content="Политика конфиденциальности и пользовательское соглашение сайта СметаДом: какие данные сохраняются в браузере и на каких условиях работают калькуляторы.">
+  <meta property="og:title" content="Политика конфиденциальности и пользовательское соглашение | СметаДом">
+  <meta property="og:description" content="Политика конфиденциальности и пользовательское соглашение сайта СметаДом: какие данные сохраняются в браузере и на каких условиях работают калькуляторы.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smetadom-online.ru/privacy.html">
+  <meta name="theme-color" content="#1E3A8A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: "#1E3A8A",
+            brandink: "#172554",
+            accent: "#F97316",
+            canvas: "#F3F5F8",
+            line: "#E4E8EF"
+          },
+          fontFamily: {
+            sans: ["Manrope", "Segoe UI", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: #F97316;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s ease;
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+  </style>
+</head>
+<body class="bg-canvas text-slate-800 font-sans antialiased">
+  <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white shadow-sm">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1.2"></rect>
+            <rect x="13" y="3" width="8" height="8" rx="1.2"></rect>
+            <rect x="3" y="13" width="8" height="8" rx="1.2"></rect>
+            <rect x="13" y="13" width="8" height="8" rx="1.2"></rect>
+          </svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-sm font-extrabold tracking-tight text-brandink">СметаДом</span>
+          <span class="block text-xs text-slate-500">Калькуляторы ремонта</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-4 text-sm font-semibold text-slate-700 lg:flex" aria-label="Разделы">
+        <a class="nav-link hover:text-brand" href="plitka.html">Плитка</a>
+        <a class="nav-link hover:text-brand" href="laminat.html">Ламинат</a>
+        <a class="nav-link hover:text-brand" href="oboi.html">Обои</a>
+        <a class="nav-link hover:text-brand" href="shtukaturka.html">Штукатурка</a>
+        <a class="nav-link hover:text-brand" href="shpatlevka.html">Шпатлёвка</a>
+        <a class="nav-link hover:text-brand" href="kraska.html">Краска</a>
+      </nav>
+      <a href="plitka.html" class="hidden rounded-xl bg-accent px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-600 md:inline-flex">Рассчитать плитку</a>
+      <button id="menu-btn" type="button" class="grid h-11 w-11 place-items-center rounded-xl border border-line bg-white text-brand lg:hidden" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="sr-only">Меню</span>
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+    <nav id="mobile-nav" class="hidden border-t border-line bg-white px-4 py-3 lg:hidden" aria-label="Разделы">
+      <div class="grid gap-1 text-base font-semibold">
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="plitka.html">Плитка</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="laminat.html">Ламинат</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="oboi.html">Обои</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="shtukaturka.html">Штукатурка</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="shpatlevka.html">Шпатлёвка</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="kraska.html">Краска</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <h1 class="text-3xl font-extrabold tracking-tight text-brandink sm:text-4xl">Политика конфиденциальности и пользовательское соглашение</h1>
+    <p class="mt-4 leading-relaxed text-slate-600">Документ описывает, как сайт «СметаДом» обрабатывает данные и на каких условиях можно пользоваться калькуляторами плитки, ламината, обоев, штукатурки, шпатлёвки и краски.</p>
+
+    <section class="mt-8 rounded-[28px] border border-line bg-white p-5 shadow-sm sm:p-8">
+      <h2 class="text-2xl font-extrabold text-brandink">Политика конфиденциальности</h2>
+      <h3 class="mt-5 text-lg font-extrabold text-brandink">Какие данные сохраняются</h3>
+      <p class="mt-3 leading-relaxed text-slate-600">Калькуляторы работают в браузере. Сайт не требует регистрации, не запрашивает имя, телефон или адрес и не отправляет введённые размеры на свой сервер. Если на главной странице передать размеры комнаты в калькулятор, длина, ширина и высота могут сохраниться в локальном хранилище браузера, чтобы следующий расчёт подставил ту же комнату.</p>
+      <h3 class="mt-5 text-lg font-extrabold text-brandink">Сторонние сервисы</h3>
+      <p class="mt-3 leading-relaxed text-slate-600">Страницы загружают шрифт Manrope и библиотеку оформления с внешних адресов. Эти сервисы могут получать технические данные запроса, например IP-адрес и сведения о браузере, по своим правилам. Сайт не использует эти данные для рекламы и не объединяет их с расчётами пользователя.</p>
+      <h3 class="mt-5 text-lg font-extrabold text-brandink">Как удалить сохранённые размеры</h3>
+      <p class="mt-3 leading-relaxed text-slate-600">Сохранённую комнату можно убрать, очистив данные сайта в настройках браузера. После этого калькуляторы снова откроются со своими исходными примерами, пока размеры не будут переданы заново.</p>
+      <h3 class="mt-5 text-lg font-extrabold text-brandink">Файлы cookie и аналитика</h3>
+      <p class="mt-3 leading-relaxed text-slate-600">Сайт может использовать файлы cookie и сервисы веб-аналитики, например Яндекс Метрику, чтобы собирать обезличенную статистику посещений. Эти данные помогают понять, какие страницы открывают чаще, и не используются для расчёта материалов. Cookie можно ограничить или отключить в настройках своего браузера.</p>
+    </section>
+
+    <section class="mt-6 rounded-[28px] border border-line bg-white p-5 shadow-sm sm:p-8">
+      <h2 class="text-2xl font-extrabold text-brandink">Пользовательское соглашение</h2>
+      <h3 class="mt-5 text-lg font-extrabold text-brandink">Назначение расчётов</h3>
+      <p class="mt-3 leading-relaxed text-slate-600">Калькуляторы дают справочную оценку площади, запаса, упаковок и сопутствующих материалов. Результат не является проектной документацией, коммерческим предложением или гарантией точного расхода на объекте.</p>
+      <h3 class="mt-5 text-lg font-extrabold text-brandink">Ответственность пользователя</h3>
+      <p class="mt-3 leading-relaxed text-slate-600">Перед покупкой пользователь сам сверяет обмер, нормы производителя, геометрию помещения и условия доставки. Сайт не отвечает за недостачу или излишек материалов, если исходные размеры, расход или цена были указаны неверно.</p>
+      <h3 class="mt-5 text-lg font-extrabold text-brandink">Использование сайта</h3>
+      <p class="mt-3 leading-relaxed text-slate-600">Пользоваться калькуляторами можно бесплатно и без регистрации. Нельзя вмешиваться в работу страниц, выдавать расчёты за официальную смету подрядчика или использовать сайт способом, который мешает другим посетителям.</p>
+      <h3 class="mt-5 text-lg font-extrabold text-brandink">Интеллектуальная собственность</h3>
+      <p class="mt-3 leading-relaxed text-slate-600">Дизайн, программный код, схемы и справочные материалы сайта защищены законодательством Российской Федерации об авторском праве. Копирование материалов без согласия администрации запрещено.</p>
+    </section>
+  </main>
+
+  <footer class="bg-brandink text-blue-100">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr]">
+      <div>
+        <p class="text-lg font-extrabold text-white">СметаДом</p>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-blue-200">Калькулятор ремонта и стройматериалов: плитка, ламинат, обои, штукатурка, шпатлёвка, краска.</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-2 text-sm font-semibold" aria-label="Подвал">
+        <a class="hover:text-white" href="plitka.html">Плитка</a>
+        <a class="hover:text-white" href="laminat.html">Ламинат</a>
+        <a class="hover:text-white" href="oboi.html">Обои</a>
+        <a class="hover:text-white" href="shtukaturka.html">Штукатурка</a>
+        <a class="hover:text-white" href="shpatlevka.html">Шпатлёвка</a>
+        <a class="hover:text-white" href="kraska.html">Краска</a>
+      </nav>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="mx-auto max-w-6xl px-4 py-4 text-xs leading-relaxed text-blue-300 sm:px-6">
+        Расчёты носят справочный характер и не являются коммерческим предложением или проектной документацией. Нормы расхода, геометрия помещения и фактический бой материала могут отличаться. Перед закупкой сверяйте результат с инструкцией производителя и обмером на объекте.
+        <span class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="text-white">© 2026 СметаДом. Все права защищены.</span>
+          <a class="inline-block text-white underline decoration-white/40 underline-offset-2 hover:decoration-white" href="privacy.html">Политика конфиденциальности и соглашение</a>
+        </span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileNav = document.getElementById("mobile-nav");
+    menuBtn.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("hidden") === false;
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+  </script>
+</body>
+</html>

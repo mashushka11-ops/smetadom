@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор штукатурки — смесь, мешки и грунтовка | СметаДом</title>
+  <meta name="description" content="Калькулятор штукатурки: площадь стен, толщина слоя, гипсовая или цементная смесь, число мешков, грунтовка 0,15 л/м² и стоимость.">
+  <meta property="og:title" content="Калькулятор штукатурки — смесь, мешки и грунтовка | СметаДом">
+  <meta property="og:description" content="Калькулятор штукатурки: площадь стен, толщина слоя, гипсовая или цементная смесь, число мешков, грунтовка 0,15 л/м² и стоимость.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smetadom-online.ru/shtukaturka.html">
+  <meta name="theme-color" content="#1E3A8A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: "#1E3A8A",
+            brandink: "#172554",
+            accent: "#F97316",
+            canvas: "#F3F5F8",
+            line: "#E4E8EF"
+          },
+          fontFamily: {
+            sans: ["Manrope", "Segoe UI", "sans-serif"]
+          },
+          boxShadow: {
+            card: "0 10px 30px rgba(23, 37, 84, 0.06)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: #F97316;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+    input[type="range"] { accent-color: #F97316; }
+    #print-receipt { display: none; }
+    @media print {
+      body > *:not(#print-receipt) { display: none !important; }
+      html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      #print-receipt {
+        display: block !important;
+        box-sizing: border-box;
+        padding: 20px;
+        color: #172554;
+        font-family: Manrope, "Segoe UI", sans-serif;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      #print-receipt h1 { margin: 2px 0 0; font-size: 18px; }
+      #print-receipt h2 { margin: 14px 0 8px; font-size: 14px; }
+      #print-receipt .print-head { display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid #1E3A8A; padding-bottom: 10px; }
+      #print-receipt .print-brand { display: flex; align-items: center; gap: 8px; color: #1E3A8A; font-weight: 800; }
+      #print-receipt table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      #print-receipt th, #print-receipt td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; vertical-align: top; }
+      #print-receipt th { background: #F3F5F8; }
+      #print-receipt .print-params td:last-child { text-align: right; font-weight: 700; }
+      #print-receipt .num { text-align: right; }
+      #print-receipt tfoot td { font-weight: 800; }
+      #print-receipt .print-foot { margin-top: 14px; font-size: 11px; color: #475569; }
+      @page { size: A4; margin: 15mm; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-slate-800 font-sans antialiased">
+  <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white shadow-sm">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1.2"></rect>
+            <rect x="13" y="3" width="8" height="8" rx="1.2"></rect>
+            <rect x="3" y="13" width="8" height="8" rx="1.2"></rect>
+            <rect x="13" y="13" width="8" height="8" rx="1.2"></rect>
+          </svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-sm font-extrabold tracking-tight text-brandink">СметаДом</span>
+          <span class="block text-xs text-slate-500">Калькуляторы ремонта</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-4 text-sm font-semibold text-slate-700 lg:flex" aria-label="Разделы">
+        <a class="nav-link hover:text-brand" href="plitka.html">Плитка</a>
+        <a class="nav-link hover:text-brand" href="laminat.html">Ламинат</a>
+        <a class="nav-link hover:text-brand" href="oboi.html">Обои</a>
+        <a class="nav-link text-brand" href="shtukaturka.html" aria-current="page">Штукатурка</a>
+        <a class="nav-link hover:text-brand" href="shpatlevka.html">Шпатлёвка</a>
+        <a class="nav-link hover:text-brand" href="kraska.html">Краска</a>
+      </nav>
+
+      <button id="clear-btn" type="button" class="no-print inline-flex rounded-xl border border-line bg-white px-3 py-2.5 text-sm font-bold text-brandink shadow-sm transition hover:border-brand/30 sm:px-4">
+        Очистить поля
+      </button>
+
+      <button id="menu-btn" type="button" class="no-print grid h-11 w-11 place-items-center rounded-xl border border-line bg-white text-brand lg:hidden" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="sr-only">Меню</span>
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-nav" class="hidden border-t border-line bg-white px-4 py-3 lg:hidden" aria-label="Разделы">
+      <div class="grid gap-1 text-base font-semibold">
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="plitka.html">Плитка</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="laminat.html">Ламинат</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="oboi.html">Обои</a>
+        <a class="rounded-xl bg-canvas px-3 py-3 text-brand" href="shtukaturka.html" aria-current="page">Штукатурка</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="shpatlevka.html">Шпатлёвка</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="kraska.html">Краска</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div class="mb-8 max-w-2xl">
+      <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+        Пересчёт сразу при вводе
+      </p>
+      <h1 class="text-3xl font-extrabold tracking-tight text-brandink sm:text-4xl">Калькулятор штукатурки</h1>
+      <p class="mt-3 text-lg leading-relaxed text-slate-600">Площадь стен или периметр с высотой, толщина слоя, расход смеси и мешки. Дробные числа можно вводить и с точкой, и с запятой.</p>
+    </div>
+
+    <div class="calc-grid grid items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
+      <form id="calc-form" class="sheet rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-7" autocomplete="off">
+        <fieldset>
+          <legend class="text-sm font-bold text-slate-500">Как задать стены</legend>
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="mode" value="area" checked>
+              <span class="block rounded-2xl border border-line px-3 py-3.5 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">Площадь стен</span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="mode" value="walls">
+              <span class="block rounded-2xl border border-line px-3 py-3.5 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">Периметр и высота</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="mt-5" data-for-mode="area">
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Площадь стен, м²</span>
+            <input id="wall-area" class="field" inputmode="decimal" value="36,22">
+          </label>
+        </div>
+
+        <div class="mt-5 !hidden grid gap-4 sm:grid-cols-3" data-for-mode="walls">
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Периметр, м</span>
+            <input id="perimeter" class="field" inputmode="decimal" value="14,6">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Высота, м</span>
+            <input id="height" class="field" inputmode="decimal" value="2,7">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Проёмы, м²</span>
+            <input id="openings" class="field" inputmode="decimal" value="3,2">
+          </label>
+        </div>
+
+        <div class="mt-6 rounded-2xl bg-canvas p-4">
+          <div class="flex items-center justify-between gap-3">
+            <label for="thickness" class="text-sm font-bold text-brandink">Средняя толщина слоя, мм</label>
+            <input id="thickness" class="w-24 rounded-xl border border-line bg-white px-3 py-2 text-right text-lg font-extrabold text-brandink outline-none focus:border-brand" inputmode="decimal" value="10">
+          </div>
+          <input id="thickness-range" class="mt-4 w-full" type="range" min="5" max="50" step="1" value="10" aria-label="Толщина слоя в миллиметрах">
+          <p class="mt-2 text-xs text-slate-500">Ползунок от 5 до 50 мм. В поле можно ввести и другое значение больше нуля.</p>
+        </div>
+
+        <fieldset class="mt-6">
+          <legend class="text-sm font-bold text-slate-500">Тип смеси</legend>
+          <div class="mt-3 grid gap-2 sm:grid-cols-3">
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="mix" value="gypsum" checked>
+              <span class="block h-full rounded-2xl border border-line px-3 py-3 peer-checked:border-brand peer-checked:bg-blue-50">
+                <span class="block text-sm font-extrabold text-brandink">Гипсовая</span>
+                <span class="mt-1 block text-xs font-semibold text-slate-500">8,5 кг/м² при 10 мм</span>
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="mix" value="cement">
+              <span class="block h-full rounded-2xl border border-line px-3 py-3 peer-checked:border-brand peer-checked:bg-blue-50">
+                <span class="block text-sm font-extrabold text-brandink">Цементная</span>
+                <span class="mt-1 block text-xs font-semibold text-slate-500">16 кг/м² при 10 мм</span>
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="mix" value="custom">
+              <span class="block h-full rounded-2xl border border-line px-3 py-3 peer-checked:border-brand peer-checked:bg-blue-50">
+                <span class="block text-sm font-extrabold text-brandink">Свой расход</span>
+                <span class="mt-1 block text-xs font-semibold text-slate-500">кг/м² при 10 мм</span>
+              </span>
+            </label>
+          </div>
+          <label id="custom-rate-wrap" class="mt-3 hidden">
+            <span class="mb-2 block text-sm font-bold text-brandink">Свой расход, кг/м² при слое 10 мм</span>
+            <input id="custom-rate" class="field" inputmode="decimal" value="12">
+          </label>
+        </fieldset>
+
+        <fieldset class="mt-6">
+          <legend class="text-sm font-bold text-slate-500">Вес мешка</legend>
+          <div class="mt-3 grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="bag" value="25">
+              <span class="block rounded-2xl border border-line px-2 py-3 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">25 кг</span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="bag" value="30" checked>
+              <span class="block rounded-2xl border border-line px-2 py-3 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">30 кг</span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="bag" value="custom">
+              <span class="block rounded-2xl border border-line px-2 py-3 text-center text-sm font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">Свой</span>
+            </label>
+          </div>
+          <label id="custom-bag-wrap" class="mt-3 hidden">
+            <span class="mb-2 block text-sm font-bold text-brandink">Свой вес мешка, кг</span>
+            <input id="custom-bag" class="field" inputmode="decimal" value="20">
+          </label>
+        </fieldset>
+
+        <label class="mt-4 block">
+          <span class="mb-2 block text-sm font-bold text-brandink">Цена за мешок, ₽</span>
+          <input id="price" class="field" inputmode="decimal" placeholder="необязательно">
+        </label>
+
+        <p id="calc-note" class="mt-5 text-sm leading-relaxed text-slate-500">Расход смеси пересчитывается от слоя 10 мм: при 15 мм он в полтора раза больше. Грунтовка — 0,15 л на 1 м² стен. Мешки округляются вверх.</p>
+        <p id="form-error" class="mt-3 hidden rounded-2xl bg-orange-50 px-4 py-3 text-sm font-semibold text-orange-800" role="alert"></p>
+      </form>
+
+      <aside class="sheet space-y-4 lg:sticky lg:top-24">
+        <section class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-6">
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <h2 class="text-lg font-extrabold text-brandink">Слой на стене</h2>
+            <span id="scheme-label" class="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-accent">Гипсовая · 10 мм</span>
+          </div>
+          <div id="scheme" class="overflow-hidden rounded-2xl bg-canvas"></div>
+          <p id="scheme-caption" class="mt-3 text-sm text-slate-500">Толщина полосы на схеме растёт вместе со слоем. Это наглядная схема, а не чертёж в масштабе стены.</p>
+        </section>
+
+        <section class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-6" aria-live="polite">
+          <h2 class="text-lg font-extrabold text-brandink">Смета</h2>
+          <dl id="results" class="mt-4 grid grid-cols-2 gap-3"></dl>
+          <button id="print-btn" type="button" class="no-print mt-5 inline-flex w-full items-center justify-center rounded-2xl bg-accent px-5 py-4 text-base font-bold text-white transition hover:bg-orange-600">
+            Распечатать смету
+          </button>
+        </section>
+      </aside>
+    </div>
+
+    <section class="no-print mt-12 space-y-6">
+      <article class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-8">
+        <h2 class="text-2xl font-extrabold tracking-tight text-brandink">Полезная инструкция по расчёту</h2>
+        <p class="mt-4 leading-relaxed text-slate-600">Штукатурку считают по площади стен, а не по площади пола. Если площадь уже известна после обмера, её вводят напрямую. Если нет, берут периметр и высоту и вычитают окна и двери. Комната с периметром 14,6 м и высотой 2,7 м даёт 39,42 м² стен. После вычета проёмов 3,2 м² остаётся 36,22 м². Проёмы не штукатурят, поэтому их площадь нельзя оставлять в расчёте смеси. Откосы в этот калькулятор сами не входят: если их будут штукатурить, площадь откосов лучше добавить к стенам отдельно.</p>
+        <h3 class="mt-6 text-lg font-extrabold text-brandink">Толщина слоя и расход смеси</h3>
+        <p class="mt-3 leading-relaxed text-slate-600">Расход на упаковке обычно указан для слоя 10 мм. Гипсовая смесь в калькуляторе берётся как 8,5 кг на квадратный метр при таком слое, цементная — 16 кг. Если средняя толщина другая, расход меняется пропорционально. Слой 15 мм требует в полтора раза больше смеси, чем слой 10 мм. Слой 20 мм — в два раза больше. Среднюю толщину лучше брать по маякам или по нескольким замерам перепада, а не по самому тонкому месту. Иначе смеси не хватит на ямы и завалы. Свой расход нужен, когда на мешке указана другая норма, например для лёгкой или фасадной смеси.</p>
+        <h3 class="mt-6 text-lg font-extrabold text-brandink">Вес смеси и число мешков</h3>
+        <p class="mt-3 leading-relaxed text-slate-600">Общий вес сухой смеси — это площадь стен, умноженная на расход при выбранной толщине. Для 36,22 м², гипсовой смеси и слоя 10 мм получается около 307,87 кг. Мешки продают по 25 кг, 30 кг или другим весом, поэтому общий вес делят на вес мешка и округляют вверх. Неполный мешок в магазине не продают, а остаток смеси после вскрытия хранится плохо. Округление вверх как раз закрывает этот запас. Если стены сильно кривые, средняя толщина важнее марки смеси: ошибка в 5 мм на большой площади даёт лишние мешки.</p>
+        <h3 class="mt-6 text-lg font-extrabold text-brandink">Грунтовка и стоимость</h3>
+        <p class="mt-3 leading-relaxed text-slate-600">Грунтовку считают отдельно, из нормы 0,15 л на квадратный метр стен. Для 36,22 м² это около 5,43 л. Норма подходит для обычного впитывающего основания в один слой. Сильно впитывающие стены, газобетон и повторное грунтование увеличивают расход, его смотрят на канистре. Цена указывается за мешок, поэтому сумма равна числу целых мешков, умноженному на цену. Грунтовка в эту сумму не входит. Схема показывает толщину слоя условно и не заменяет проверку правилом. Перед закупкой сверьте расход на мешке, допустимую толщину слоя и время работы смеси.</p>
+        <h3 class="mt-6 text-lg font-extrabold text-brandink">Что проверить до покупки</h3>
+        <p class="mt-3 leading-relaxed text-slate-600">Перед заказом проверьте стены правилом и запишите самый большой перепад. Средняя толщина — это не минимальный слой по маяку, а величина, которая закрывает и впадины. Если одна стена ровная, а другая завалена, расход лучше считать отдельно и потом сложить мешки. Гипсовую смесь не используют там, где постоянно мокро, если производитель прямо не разрешает такой режим. Цементная смесь тяжелее и обычно требует другого расхода, поэтому тип смеси нельзя оставлять по умолчанию, если на объекте уже выбрана конкретная марка. Грунтовку берите с небольшим запасом к расчётным литрам: часть уходит на валик, углы и повторный проход по впитывающим участкам. Итоговая сумма в калькуляторе относится только к мешкам смеси, грунтовку и маяки считают отдельно.</p>
+      </article>
+
+      <section class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-8">
+        <h2 class="text-2xl font-extrabold tracking-tight text-brandink">Частые вопросы</h2>
+        <div class="mt-5 space-y-4">
+          <div>
+            <h3 class="font-extrabold text-brandink">Какой расход смеси заложен в калькуляторе?</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">Гипсовая смесь — 8,5 кг на 1 м² при слое 10 мм, цементная — 16 кг. При другой толщине расход меняется пропорционально.</p>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandink">Почему мешки округляются вверх?</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">Мешок продают целиком. Округление вверх не даёт остаться без смеси, если расчёт вышел на неполную пачку.</p>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandink">Как считается грунтовка?</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">Грунтовка считается из нормы 0,15 л на 1 м² площади стен. На сильно впитывающем основании расход может быть выше.</p>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandink">Нужно ли вычитать окна и двери?</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">Да, если площадь задана периметром и высотой. Проёмы не штукатурят, поэтому их площадь вычитается из площади стен.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Какой расход смеси заложен в калькуляторе?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Гипсовая смесь — 8,5 кг на 1 м² при слое 10 мм, цементная — 16 кг. При другой толщине расход меняется пропорционально."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Почему мешки округляются вверх?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Мешок продают целиком. Округление вверх не даёт остаться без смеси, если расчёт вышел на неполную пачку."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как считается грунтовка?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Грунтовка считается из нормы 0,15 л на 1 м² площади стен. На сильно впитывающем основании расход может быть выше."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Нужно ли вычитать окна и двери?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да, если площадь задана периметром и высотой. Проёмы не штукатурят, поэтому их площадь вычитается из площади стен."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <div id="print-receipt"></div>
+
+  <footer class="bg-brandink text-blue-100">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr]">
+      <div>
+        <p class="text-lg font-extrabold text-white">СметаДом</p>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-blue-200">Калькулятор ремонта и стройматериалов: плитка, ламинат, обои, штукатурка, шпатлёвка, краска.</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-2 text-sm font-semibold" aria-label="Подвал">
+        <a class="hover:text-white" href="plitka.html">Плитка</a>
+        <a class="hover:text-white" href="laminat.html">Ламинат</a>
+        <a class="hover:text-white" href="oboi.html">Обои</a>
+        <a class="hover:text-white" href="shtukaturka.html">Штукатурка</a>
+        <a class="hover:text-white" href="shpatlevka.html">Шпатлёвка</a>
+        <a class="hover:text-white" href="kraska.html">Краска</a>
+      </nav>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="mx-auto max-w-6xl px-4 py-4 text-xs leading-relaxed text-blue-300 sm:px-6">
+        Расчёты носят справочный характер и не являются коммерческим предложением или проектной документацией. Нормы расхода, геометрия помещения и фактический бой материала могут отличаться. Перед закупкой сверяйте результат с инструкцией производителя и обмером на объекте.
+        <span class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="text-white">© 2026 СметаДом. Все права защищены.</span>
+          <a class="inline-block text-white underline decoration-white/40 underline-offset-2 hover:decoration-white" href="privacy.html">Политика конфиденциальности и соглашение</a>
+        </span>
+      </p>
+    </div>
+  </footer>
+
+  <style>
+    .field {
+      width: 100%;
+      border-radius: 1rem;
+      border: 1px solid #E4E8EF;
+      background: #fff;
+      padding: 0.9rem 1rem;
+      font-size: 1.125rem;
+      line-height: 1.4;
+      font-weight: 700;
+      color: #172554;
+      outline: none;
+    }
+    .field:focus { border-color: #1E3A8A; }
+    .field::placeholder { color: #94a3b8; font-weight: 600; }
+  </style>
+
+  <script>
+    const PRIMER_L_PER_M2 = 0.15;
+    const RATES = { gypsum: 8.5, cement: 16 };
+    const MIX_NAMES = { gypsum: "Гипсовая", cement: "Цементная", custom: "Свой расход" };
+
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileNav = document.getElementById("mobile-nav");
+    menuBtn.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("hidden") === false;
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    const form = document.getElementById("calc-form");
+    const scheme = document.getElementById("scheme");
+    const results = document.getElementById("results");
+    const errorBox = document.getElementById("form-error");
+    const thicknessInput = document.getElementById("thickness");
+    const thicknessRange = document.getElementById("thickness-range");
+
+    const areaFormat = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const intFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
+
+    function parseNum(raw) {
+      const source = String(raw ?? "").trim().replace(/\s+/g, "").replace(/,/g, ".");
+      if (!source || source === "-" || source === "." || source === "-.") return null;
+      if (!/^-?\d+(\.\d*)?$|^-?\.\d+$/.test(source)) return null;
+      const value = Number(source);
+      return Number.isFinite(value) ? value : null;
+    }
+
+    function checked(name) {
+      return form.querySelector(`input[name="${name}"]:checked`).value;
+    }
+
+    function num(value) {
+      return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(value);
+    }
+
+    function money(value) {
+      const digits = Math.abs(value - Math.round(value)) < 0.001 ? 0 : 2;
+      return new Intl.NumberFormat("ru-RU", {
+        style: "currency",
+        currency: "RUB",
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      }).format(value);
+    }
+
+    function ceilUnits(value) {
+      if (!Number.isFinite(value) || value <= 0) return 0;
+      return Math.ceil(value - 1e-9);
+    }
+
+    function readState() {
+      const mode = checked("mode");
+      const mix = checked("mix");
+      const bagChoice = checked("bag");
+      const openingsRaw = document.getElementById("openings").value.trim();
+      const priceRaw = document.getElementById("price").value.trim();
+      return {
+        mode,
+        mix,
+        bagChoice,
+        areaInput: parseNum(document.getElementById("wall-area").value),
+        perimeter: parseNum(document.getElementById("perimeter").value),
+        height: parseNum(document.getElementById("height").value),
+        openings: openingsRaw === "" ? 0 : parseNum(openingsRaw),
+        thickness: parseNum(thicknessInput.value),
+        rate: mix === "custom" ? parseNum(document.getElementById("custom-rate").value) : RATES[mix],
+        bag: bagChoice === "custom" ? parseNum(document.getElementById("custom-bag").value) : Number(bagChoice),
+        priceRaw,
+        price: priceRaw === "" ? null : parseNum(priceRaw)
+      };
+    }
+
+    function wallArea(state) {
+      if (state.mode === "area") return state.areaInput;
+      if (state.perimeter === null || state.height === null || state.openings === null) return null;
+      return Math.max(0, state.perimeter * state.height - state.openings);
+    }
+
+    function validate(state) {
+      if (state.mode === "area") {
+        if (state.areaInput === null || state.areaInput <= 0) return "Площадь стен должна быть больше нуля.";
+      } else {
+        if (state.perimeter === null || state.height === null || state.openings === null) return "Проверьте периметр, высоту и проёмы: нужна цифра, точка или запятая.";
+        if (state.perimeter <= 0 || state.height <= 0) return "Периметр и высота должны быть больше нуля.";
+        if (state.openings < 0) return "Площадь проёмов не может быть отрицательной.";
+        if (state.openings >= state.perimeter * state.height) return "Проёмы не должны быть больше или равны площади стен.";
+      }
+      if (state.thickness === null || state.thickness <= 0) return "Толщина слоя должна быть больше нуля.";
+      if (state.rate === null || state.rate <= 0) return "Расход смеси должен быть больше нуля.";
+      if (state.bag === null || state.bag <= 0) return "Вес мешка должен быть больше нуля.";
+      if (state.priceRaw !== "" && (state.price === null || state.price < 0)) return "Цену введите числом или оставьте поле пустым.";
+      return "";
+    }
+
+    function calculate(state) {
+      const area = wallArea(state);
+      const rateAtLayer = state.rate * (state.thickness / 10);
+      const mixKg = area * rateAtLayer;
+      const bags = ceilUnits(mixKg / state.bag);
+      const primer = area * PRIMER_L_PER_M2;
+      const total = state.price === null ? null : bags * state.price;
+      const totalNote = state.price === null ? "Цена не указана" : `${intFormat.format(bags)} меш. × ${money(state.price)}`;
+      return { area, rateAtLayer, mixKg, bags, primer, total, totalNote };
+    }
+
+    function drawScheme(state) {
+      const layer = Math.min(72, Math.max(10, state.thickness * 2.2));
+      const mixColor = state.mix === "cement" ? "#94A3B8" : "#F97316";
+      scheme.innerHTML = `
+        <svg viewBox="0 0 640 280" class="w-full" role="img" aria-label="Схема слоя штукатурки на стене">
+          <rect x="70" y="36" width="500" height="200" rx="16" fill="#fff" stroke="#E4E8EF" stroke-width="2"></rect>
+          <rect x="118" y="56" width="404" height="160" rx="8" fill="#E8EEF8"></rect>
+          <rect x="118" y="56" width="${layer.toFixed(1)}" height="160" rx="6" fill="${mixColor}"></rect>
+          <path d="M${(118 + layer).toFixed(1)} 56 V216" stroke="#1E3A8A" stroke-width="2"></path>
+          <text x="320" y="248" text-anchor="middle" fill="#64748B" font-size="16" font-family="Manrope, sans-serif">слой ${num(state.thickness)} мм</text>
+        </svg>`;
+    }
+
+    function card(label, value, note, wide) {
+      return `<div class="${wide ? "col-span-2" : ""} rounded-2xl bg-canvas px-4 py-3">
+        <dt class="text-sm text-slate-500">${label}</dt>
+        <dd class="mt-1 text-2xl font-extrabold tracking-tight text-brandink">${value}</dd>
+        ${note ? `<dd class="mt-1 text-xs font-semibold text-slate-500">${note}</dd>` : ""}
+      </div>`;
+    }
+
+    function render() {
+      const state = readState();
+      document.querySelectorAll("[data-for-mode]").forEach((node) => {
+        node.classList.toggle("!hidden", node.dataset.forMode !== state.mode);
+      });
+      document.getElementById("custom-rate-wrap").classList.toggle("hidden", state.mix !== "custom");
+      document.getElementById("custom-bag-wrap").classList.toggle("hidden", state.bagChoice !== "custom");
+      document.getElementById("scheme-label").textContent = `${MIX_NAMES[state.mix]} · ${state.thickness === null ? "—" : `${num(state.thickness)} мм`}`;
+
+      const message = validate(state);
+      errorBox.classList.toggle("hidden", !message);
+      errorBox.textContent = message;
+      if (message) {
+        scheme.innerHTML = `<div class="grid min-h-48 place-items-center px-6 py-10 text-center text-sm font-semibold text-slate-500">Схема появится, когда площадь и толщина будут числами больше нуля.</div>`;
+        results.innerHTML = card("Смета", "—", "Исправьте сообщение слева", true);
+        return;
+      }
+
+      const result = calculate(state);
+      drawScheme(state);
+      document.getElementById("scheme-caption").textContent = `Стены ${areaFormat.format(result.area)} м², расход ${num(result.rateAtLayer)} кг/м² при слое ${num(state.thickness)} мм.`;
+
+      const totalValue = result.total === null ? "—" : money(result.total);
+      results.innerHTML = [
+        card("Сухая смесь", `${areaFormat.format(result.mixKg)} кг`, `${areaFormat.format(result.area)} м² × ${num(result.rateAtLayer)} кг/м²`),
+        card("Мешков", intFormat.format(result.bags), `по ${num(state.bag)} кг, округление вверх`),
+        card("Грунтовка", `${areaFormat.format(result.primer)} л`, "0,15 л на 1 м²"),
+        card("Площадь", `${areaFormat.format(result.area)} м²`, state.mode === "walls" ? "периметр × высота минус проёмы" : "введённая площадь стен"),
+        card("Итого", totalValue, result.totalNote, true)
+      ].join("");
+    }
+
+    thicknessRange.addEventListener("input", () => {
+      thicknessInput.value = thicknessRange.value;
+      render();
+    });
+    thicknessInput.addEventListener("input", () => {
+      const value = parseNum(thicknessInput.value);
+      if (value !== null) thicknessRange.value = String(Math.min(50, Math.max(5, value)));
+    });
+    function readTransferredRoom() {
+      const params = new URLSearchParams(location.search);
+      const fromUrl = {
+        length: Number(params.get("l")),
+        width: Number(params.get("w")),
+        height: Number(params.get("h"))
+      };
+      if (fromUrl.length > 0 && fromUrl.width > 0) return fromUrl;
+      try {
+        const saved = JSON.parse(localStorage.getItem("smetadom-room") || "null");
+        if (saved && saved.length > 0 && saved.width > 0) return saved;
+      } catch (error) {}
+      return null;
+    }
+
+    function comma(value) {
+      return String(Math.round(value * 1000) / 1000).replace(".", ",");
+    }
+
+    function applyTransferredRoom() {
+      const room = readTransferredRoom();
+      if (!room || !(room.height > 0)) return;
+      const wallsMode = form.querySelector('input[name="mode"][value="walls"]');
+      if (wallsMode) wallsMode.checked = true;
+      const perimeter = 2 * (room.length + room.width);
+      document.getElementById("perimeter").value = comma(perimeter);
+      document.getElementById("height").value = comma(room.height);
+      document.getElementById("openings").value = "0";
+      document.getElementById("wall-area").value = comma(perimeter * room.height);
+    }
+
+    form.addEventListener("input", render);
+    function receiptHtml(title, params, rows, total, showSum) {
+      const date = new Date().toLocaleDateString("ru-RU");
+      const paramHtml = params.map((item) => `<tr><td>${item[0]}</td><td>${item[1]}</td></tr>`).join("");
+      const rowHtml = rows.map((row) => `<tr><td>${row[0]}</td><td class="num">${row[1]}</td><td>${row[2]}</td>${showSum ? `<td class="num">${row[3] || "—"}</td>` : ""}</tr>`).join("");
+      const sumHead = showSum ? `<th class="num">Сумма</th>` : "";
+      const sumFoot = showSum ? `<td class="num">${total}</td>` : "";
+      return `<div class="print-head"><div><div class="print-brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1E3A8A" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.2"></rect><rect x="13" y="3" width="8" height="8" rx="1.2"></rect><rect x="3" y="13" width="8" height="8" rx="1.2"></rect><rect x="13" y="13" width="8" height="8" rx="1.2"></rect></svg>СметаДом</div><h1>${title}</h1></div><div>Дата расчёта<br><strong>${date}</strong></div></div><h2>Исходные параметры</h2><table class="print-params"><thead><tr><th>Параметр</th><th>Значение</th></tr></thead><tbody>${paramHtml}</tbody></table><h2>Спецификация материалов и бюджет</h2><table><thead><tr><th>Наименование</th><th class="num">Количество</th><th>Ед. измерения</th>${sumHead}</tr></thead><tbody>${rowHtml}</tbody><tfoot><tr><td colspan="3">Итого</td>${sumFoot}</tr></tfoot></table><p class="print-foot">Расчёт выполнен на сайте СметаДом. Рекомендуется сверять расход с инструкцией производителя.</p>`;
+    }
+
+    function fillPrintReceipt() {
+      const receipt = document.getElementById("print-receipt");
+      const state = readState();
+      const message = validate(state);
+      if (message) {
+        receipt.innerHTML = receiptHtml("Калькулятор штукатурки", [["Статус", "Расчёт не завершён"]], [["Проверьте исходные данные", "—", "—", "—"]], "—", false);
+        return;
+      }
+      const result = calculate(state);
+      const params = [
+        ["Площадь стен", `${areaFormat.format(result.area)} м²`],
+        ["Толщина слоя", `${num(state.thickness)} мм`],
+        ["Смесь", MIX_NAMES[state.mix]],
+        ["Расход при 10 мм", `${num(state.rate)} кг/м²`],
+        ["Вес мешка", `${num(state.bag)} кг`]
+      ];
+      if (state.mode === "walls") {
+        params.unshift(
+          ["Периметр", `${num(state.perimeter)} м`],
+          ["Высота", `${num(state.height)} м`],
+          ["Проёмы", `${num(state.openings)} м²`]
+        );
+      }
+      receipt.innerHTML = receiptHtml("Калькулятор штукатурки", params, [
+        ["Сухая смесь", areaFormat.format(result.mixKg), "кг", "—"],
+        ["Мешки", intFormat.format(result.bags), "меш.", result.total === null ? "—" : money(result.total)],
+        ["Грунтовка", areaFormat.format(result.primer), "л", "—"]
+      ], result.total === null ? "—" : money(result.total), result.total !== null);
+    }
+
+    document.getElementById("print-btn").addEventListener("click", () => {
+      fillPrintReceipt();
+      window.print();
+    });
+    window.addEventListener("beforeprint", fillPrintReceipt);
+    document.getElementById("clear-btn").addEventListener("click", () => {
+      form.querySelectorAll("input").forEach((input) => {
+        if (input.type === "radio" || input.type === "checkbox") return;
+        if (input.type === "range") {
+          input.value = Number(input.min) > 0 ? input.min : "0";
+          return;
+        }
+        input.value = "0";
+      });
+      render();
+    });
+    applyTransferredRoom();
+    render();
+  </script>
+</body>
+</html>

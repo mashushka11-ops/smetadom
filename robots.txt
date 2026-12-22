@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smetadom-online.ru/sitemap.xml

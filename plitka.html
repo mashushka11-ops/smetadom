@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор плитки — площадь, запас, упаковки и смета | СметаДом</title>
+  <meta name="description" content="Калькулятор плитки для пола и стен: вычет окон и дверей, запас 10% или 15%, число плиток и упаковок, клей 4,5 кг/м², затирка и стоимость.">
+  <meta property="og:title" content="Калькулятор плитки — площадь, запас, упаковки и смета | СметаДом">
+  <meta property="og:description" content="Калькулятор плитки для пола и стен: вычет окон и дверей, запас 10% или 15%, число плиток и упаковок, клей 4,5 кг/м², затирка и стоимость.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smetadom-online.ru/plitka.html">
+  <meta name="theme-color" content="#1E3A8A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: "#1E3A8A",
+            brandink: "#172554",
+            accent: "#F97316",
+            canvas: "#F3F5F8",
+            line: "#E4E8EF"
+          },
+          fontFamily: {
+            sans: ["Manrope", "Segoe UI", "sans-serif"]
+          },
+          boxShadow: {
+            card: "0 10px 30px rgba(23, 37, 84, 0.06)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background: #F97316;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+    input[type="range"] { accent-color: #F97316; }
+    #print-receipt { display: none; }
+    @media print {
+      body > *:not(#print-receipt) { display: none !important; }
+      html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      #print-receipt {
+        display: block !important;
+        box-sizing: border-box;
+        padding: 20px;
+        color: #172554;
+        font-family: Manrope, "Segoe UI", sans-serif;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      #print-receipt h1 { margin: 2px 0 0; font-size: 18px; }
+      #print-receipt h2 { margin: 14px 0 8px; font-size: 14px; }
+      #print-receipt .print-head { display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid #1E3A8A; padding-bottom: 10px; }
+      #print-receipt .print-brand { display: flex; align-items: center; gap: 8px; color: #1E3A8A; font-weight: 800; }
+      #print-receipt table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      #print-receipt th, #print-receipt td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; vertical-align: top; }
+      #print-receipt th { background: #F3F5F8; }
+      #print-receipt .print-params td:last-child { text-align: right; font-weight: 700; }
+      #print-receipt .num { text-align: right; }
+      #print-receipt tfoot td { font-weight: 800; }
+      #print-receipt .print-foot { margin-top: 14px; font-size: 11px; color: #475569; }
+      @page { size: A4; margin: 15mm; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-slate-800 font-sans antialiased">
+  <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white shadow-sm">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="1.2"></rect>
+            <rect x="13" y="3" width="8" height="8" rx="1.2"></rect>
+            <rect x="3" y="13" width="8" height="8" rx="1.2"></rect>
+            <rect x="13" y="13" width="8" height="8" rx="1.2"></rect>
+          </svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-sm font-extrabold tracking-tight text-brandink">СметаДом</span>
+          <span class="block text-xs text-slate-500">Калькуляторы ремонта</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-4 text-sm font-semibold text-slate-700 lg:flex" aria-label="Разделы">
+        <a class="nav-link text-brand" href="plitka.html" aria-current="page">Плитка</a>
+        <a class="nav-link hover:text-brand" href="laminat.html">Ламинат</a>
+        <a class="nav-link hover:text-brand" href="oboi.html">Обои</a>
+        <a class="nav-link hover:text-brand" href="shtukaturka.html">Штукатурка</a>
+        <a class="nav-link hover:text-brand" href="shpatlevka.html">Шпатлёвка</a>
+        <a class="nav-link hover:text-brand" href="kraska.html">Краска</a>
+      </nav>
+
+      <button id="clear-btn" type="button" class="no-print inline-flex rounded-xl border border-line bg-white px-3 py-2.5 text-sm font-bold text-brandink shadow-sm transition hover:border-brand/30 sm:px-4">
+        Очистить поля
+      </button>
+
+      <button id="menu-btn" type="button" class="no-print grid h-11 w-11 place-items-center rounded-xl border border-line bg-white text-brand lg:hidden" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="sr-only">Меню</span>
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-nav" class="hidden border-t border-line bg-white px-4 py-3 lg:hidden" aria-label="Разделы">
+      <div class="grid gap-1 text-base font-semibold">
+        <a class="rounded-xl bg-canvas px-3 py-3 text-brand" href="plitka.html" aria-current="page">Плитка</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="laminat.html">Ламинат</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="oboi.html">Обои</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="shtukaturka.html">Штукатурка</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="shpatlevka.html">Шпатлёвка</a>
+        <a class="rounded-xl px-3 py-3 hover:bg-canvas" href="kraska.html">Краска</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div class="mb-8 max-w-2xl">
+      <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+        Пересчёт сразу при вводе
+      </p>
+      <h1 class="text-3xl font-extrabold tracking-tight text-brandink sm:text-4xl">Калькулятор плитки</h1>
+      <p class="mt-3 text-lg leading-relaxed text-slate-600">Пол или стены, вычет окон и дверей, запас на подрезку, упаковки, клей и затирка. Дробные числа можно вводить и с точкой, и с запятой.</p>
+    </div>
+
+    <div class="calc-grid grid items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
+      <form id="calc-form" class="sheet rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-7" autocomplete="off">
+        <fieldset>
+          <legend class="text-sm font-bold text-slate-500">Куда кладём</legend>
+          <div class="mt-3 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Режим расчёта">
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="mode" value="floor" checked>
+              <span class="block rounded-2xl border border-line px-3 py-3.5 text-center text-base font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">Пол</span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="mode" value="walls">
+              <span class="block rounded-2xl border border-line px-3 py-3.5 text-center text-base font-extrabold text-slate-700 peer-checked:border-brand peer-checked:bg-blue-50 peer-checked:text-brand">Стены</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="mt-5 grid gap-4 sm:grid-cols-2" data-for-mode="floor">
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Длина, м</span>
+            <input id="floor-length" class="field" inputmode="decimal" value="4,2" aria-describedby="calc-note">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Ширина, м</span>
+            <input id="floor-width" class="field" inputmode="decimal" value="3,1">
+          </label>
+        </div>
+
+        <div class="mt-5 !hidden grid gap-4 sm:grid-cols-2" data-for-mode="walls">
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Периметр стен, м</span>
+            <input id="wall-perimeter" class="field" inputmode="decimal" value="14,6">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Высота, м</span>
+            <input id="wall-height" class="field" inputmode="decimal" value="2,7">
+          </label>
+        </div>
+
+        <label id="openings-field" class="mt-4 hidden">
+          <span class="mb-2 block text-sm font-bold text-brandink">Проёмы, м² <span class="font-semibold text-slate-500">окна и двери</span></span>
+          <input id="openings" class="field" inputmode="decimal" value="0" placeholder="0">
+        </label>
+
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Плитка, длина см</span>
+            <input id="tile-length" class="field" inputmode="decimal" value="60">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Плитка, ширина см</span>
+            <input id="tile-width" class="field" inputmode="decimal" value="60">
+          </label>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-3">
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Штук в упаковке</span>
+            <input id="pack" class="field" inputmode="decimal" value="4">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Шов, мм</span>
+            <input id="joint" class="field" inputmode="decimal" value="2">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Толщина, мм</span>
+            <input id="thickness" class="field" inputmode="decimal" value="8">
+          </label>
+        </div>
+
+        <fieldset class="mt-6">
+          <legend class="text-sm font-bold text-slate-500">Раскладка и запас</legend>
+          <div class="mt-3 grid gap-2 sm:grid-cols-3">
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="layout" value="straight" checked>
+              <span class="block h-full rounded-2xl border border-line px-3 py-3 peer-checked:border-brand peer-checked:bg-blue-50">
+                <span class="block text-sm font-extrabold text-brandink">Прямая</span>
+                <span class="mt-1 block text-xs font-semibold text-slate-500">запас 10%</span>
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="layout" value="diagonal">
+              <span class="block h-full rounded-2xl border border-line px-3 py-3 peer-checked:border-brand peer-checked:bg-blue-50">
+                <span class="block text-sm font-extrabold text-brandink">Диагональ</span>
+                <span class="mt-1 block text-xs font-semibold text-slate-500">запас 15%</span>
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="layout" value="custom">
+              <span class="block h-full rounded-2xl border border-line px-3 py-3 peer-checked:border-brand peer-checked:bg-blue-50">
+                <span class="block text-sm font-extrabold text-brandink">Свой процент</span>
+                <span class="mt-1 block text-xs font-semibold text-slate-500">ползунок</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="custom-reserve" class="mt-4 hidden rounded-2xl bg-canvas p-4">
+          <div class="flex items-center justify-between gap-3">
+            <label for="reserve" class="text-sm font-bold text-brandink">Свой запас, %</label>
+            <input id="reserve" class="w-24 rounded-xl border border-line bg-white px-3 py-2 text-right text-lg font-extrabold text-brandink outline-none focus:border-brand" inputmode="decimal" value="12">
+          </div>
+          <input id="reserve-range" class="mt-4 w-full" type="range" min="0" max="30" step="0.5" value="12" aria-label="Процент запаса">
+          <p class="mt-2 text-xs text-slate-500">От 0 до 30% ползунком. В поле можно ввести и больше, до 100.</p>
+        </div>
+
+        <fieldset class="mt-6">
+          <legend class="text-sm font-bold text-slate-500">Цена, если нужна сумма</legend>
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="price-mode" value="pack" checked>
+              <span class="block rounded-2xl border border-line px-3 py-3 text-center text-sm font-extrabold text-slate-700 peer-checked:border-accent peer-checked:bg-orange-50 peer-checked:text-accent">За упаковку</span>
+            </label>
+            <label class="cursor-pointer">
+              <input class="peer sr-only" type="radio" name="price-mode" value="m2">
+              <span class="block rounded-2xl border border-line px-3 py-3 text-center text-sm font-extrabold text-slate-700 peer-checked:border-accent peer-checked:bg-orange-50 peer-checked:text-accent">За 1 м²</span>
+            </label>
+          </div>
+          <label class="mt-4 block">
+            <span class="mb-2 block text-sm font-bold text-brandink">Цена, ₽</span>
+            <input id="price" class="field" inputmode="decimal" placeholder="необязательно">
+          </label>
+        </fieldset>
+
+        <p id="calc-note" class="mt-5 text-sm leading-relaxed text-slate-500">Клей считается по чистой площади: 4,5 кг на 1 м². Затирка — по шву и толщине плитки. Штуки и упаковки округляются вверх.</p>
+        <p id="form-error" class="mt-3 hidden rounded-2xl bg-orange-50 px-4 py-3 text-sm font-semibold text-orange-800" role="alert"></p>
+      </form>
+
+      <aside class="sheet space-y-4 lg:sticky lg:top-24">
+        <section class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-6">
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <h2 class="text-lg font-extrabold text-brandink">Схема раскладки</h2>
+            <span id="scheme-label" class="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-accent">Прямая · 10%</span>
+          </div>
+          <div id="scheme" class="overflow-hidden rounded-2xl bg-canvas"></div>
+          <p id="scheme-caption" class="mt-3 text-sm text-slate-500">Пол 4,2 × 3,1 м.</p>
+        </section>
+
+        <section class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-6" aria-live="polite">
+          <h2 class="text-lg font-extrabold text-brandink">Смета</h2>
+          <dl id="results" class="mt-4 grid grid-cols-2 gap-3"></dl>
+          <button id="print-btn" type="button" class="no-print mt-5 inline-flex w-full items-center justify-center rounded-2xl bg-accent px-5 py-4 text-base font-bold text-white transition hover:bg-orange-600">
+            Распечатать смету
+          </button>
+        </section>
+      </aside>
+    </div>
+
+    <section class="no-print mt-12 space-y-6">
+      <article class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-8">
+        <h2 class="text-2xl font-extrabold tracking-tight text-brandink">Полезная инструкция по расчёту</h2>
+        <p class="mt-4 leading-relaxed text-slate-600">Расчёт плитки начинается с чистой площади. Для пола длину комнаты умножают на ширину: помещение 4,2 × 3,1 м даёт 13,02 м². Для стен берут периметр и высоту, затем вычитают окна и двери. Проём 0,9 × 2,0 м занимает 1,8 м², и эту площадь нельзя оставлять в облицовке. Если проёмы получились больше площади стен, сначала перепроверьте обмер: покупать плитку по отрицательной площади нельзя.</p>
+        <h3 class="mt-6 text-lg font-extrabold text-brandink">Площадь одной плитки и запас</h3>
+        <p class="mt-3 leading-relaxed text-slate-600">Размер плитки вводят в сантиметрах, как на коробке. Плитка 60 × 60 см занимает 0,36 м², формат 30 × 60 см — 0,18 м². Число штук без запаса — это чистая площадь, делённая на площадь одной плитки. Покупать ровно столько рискованно: у стен, в углах и вокруг труб плитку режут, а обрезок часто уже не встаёт в следующий ряд. Поэтому к чистой площади добавляют запас. При прямой укладке калькулятор закладывает 10 процентов, при диагонали — 15 процентов: крайних треугольных обрезков больше. Свой процент нужен, если комната сложная, плитка крупная или мастер просит запас на бой при доставке.</p>
+        <h3 class="mt-6 text-lg font-extrabold text-brandink">Штуки, упаковки, клей и затирка</h3>
+        <p class="mt-3 leading-relaxed text-slate-600">Площадь с запасом делят на площадь плитки и округляют вверх до целой штуки. Затем число плиток делят на количество в упаковке и снова округляют вверх. Если в пачке 4 плитки, а расчёт дал 41 штуку, покупают 11 упаковок. Лишняя пачка обычно дешевле, чем докупка другой партии: оттенок и калибр могут не совпасть. Клей считают по чистой площади из нормы 4,5 кг на квадратный метр. Запас плитки на клей не умножают, потому что клеят стену или пол, а не обрезки. Норма подходит для ровного основания. На перепадах, крупном формате и тёплом полу расход смотрят на мешке. Затирка зависит от размера плитки, ширины шва и толщины. По умолчанию стоят шов 2 мм и толщина 8 мм, их можно заменить на фактические.</p>
+        <h3 class="mt-6 text-lg font-extrabold text-brandink">Как читать смету</h3>
+        <p class="mt-3 leading-relaxed text-slate-600">Схема показывает комнату и сетку условно: она помогает увидеть пропорции и вычет проёма, но не заменяет раскладку мастера. Цену можно указать за квадратный метр или за упаковку. В первом случае сумма идёт от площади с запасом, во втором — от числа целых пачек. Перед оплатой сверьте формат, оттенок партии и результат с инструкцией производителя. Бой при доставке, подрезка вокруг труб и запас на будущий ремонт сами в расчёт не входят, их добавляют отдельно, если объект сложный.</p>
+        <h3 class="mt-6 text-lg font-extrabold text-brandink">Что проверить до покупки</h3>
+        <p class="mt-3 leading-relaxed text-slate-600">Перед закупкой пройдите комнату с рулеткой ещё раз и запишите не только габариты, но и длину каждой стены, если помещение не прямоугольное. Калькулятор считает прямоугольник или развёртку по периметру, а ниши, выступы и короба меняют и площадь, и число подрезок. Если плитка кладётся и на пол, и на стены, каждый расчёт делают отдельно и только потом складывают упаковки. Для стен проёмы вычитают внимательно: узкий откос всё равно облицовывают, и его площадь лучше вернуть в расчёт вручную. Так смета остаётся понятной: чистая площадь, запас, целые упаковки и сопутствующие материалы не смешиваются в одну цифру.</p>
+      </article>
+
+      <section class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-8">
+        <h2 class="text-2xl font-extrabold tracking-tight text-brandink">Частые вопросы</h2>
+        <div class="mt-5 space-y-4">
+          <div>
+            <h3 class="font-extrabold text-brandink">Какой запас плитки закладывать?</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">Для прямой укладки калькулятор ставит 10 процентов, для диагонали — 15 процентов. Свой процент можно задать ползунком или числом от 0 до 100.</p>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandink">Почему плитки и упаковки округляются вверх?</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">Нельзя купить часть плитки или часть пачки. Округление вверх оставляет целые штуки и целые упаковки.</p>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandink">Клей считается с запасом плитки?</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">Нет. Клей считается по чистой площади из нормы 4,5 кг на 1 м². Затирка зависит от шва и толщины плитки.</p>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-brandink">Можно ли вводить размеры через запятую?</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">Да. Калькулятор принимает дробные числа и с запятой, и с точкой, например 4,2 и 4.2.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Какой запас плитки закладывать?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Для прямой укладки калькулятор ставит 10 процентов, для диагонали — 15 процентов. Свой процент можно задать ползунком или числом от 0 до 100."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Почему плитки и упаковки округляются вверх?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нельзя купить часть плитки или часть пачки. Округление вверх оставляет целые штуки и целые упаковки."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Клей считается с запасом плитки?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нет. Клей считается по чистой площади из нормы 4,5 кг на 1 м². Затирка зависит от шва и толщины плитки."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Можно ли вводить размеры через запятую?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да. Калькулятор принимает дробные числа и с запятой, и с точкой, например 4,2 и 4.2."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <div id="print-receipt"></div>
+
+  <footer class="bg-brandink text-blue-100">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr]">
+      <div>
+        <p class="text-lg font-extrabold text-white">СметаДом</p>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-blue-200">Калькулятор ремонта и стройматериалов: плитка, ламинат, обои, штукатурка, шпатлёвка, краска.</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-2 text-sm font-semibold" aria-label="Подвал">
+        <a class="hover:text-white" href="plitka.html">Плитка</a>
+        <a class="hover:text-white" href="laminat.html">Ламинат</a>
+        <a class="hover:text-white" href="oboi.html">Обои</a>
+        <a class="hover:text-white" href="shtukaturka.html">Штукатурка</a>
+        <a class="hover:text-white" href="shpatlevka.html">Шпатлёвка</a>
+        <a class="hover:text-white" href="kraska.html">Краска</a>
+      </nav>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="mx-auto max-w-6xl px-4 py-4 text-xs leading-relaxed text-blue-300 sm:px-6">
+        Расчёты носят справочный характер и не являются коммерческим предложением или проектной документацией. Нормы расхода, геометрия помещения и фактический бой материала могут отличаться. Перед закупкой сверяйте результат с инструкцией производителя и обмером на объекте.
+        <span class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="text-white">© 2026 СметаДом. Все права защищены.</span>
+          <a class="inline-block text-white underline decoration-white/40 underline-offset-2 hover:decoration-white" href="privacy.html">Политика конфиденциальности и соглашение</a>
+        </span>
+      </p>
+    </div>
+  </footer>
+
+  <style>
+    .field {
+      width: 100%;
+      border-radius: 1rem;
+      border: 1px solid #E4E8EF;
+      background: #fff;
+      padding: 0.9rem 1rem;
+      font-size: 1.125rem;
+      line-height: 1.4;
+      font-weight: 700;
+      color: #172554;
+      outline: none;
+    }
+    .field:focus { border-color: #1E3A8A; }
+    .field::placeholder { color: #94a3b8; font-weight: 600; }
+  </style>
+
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileNav = document.getElementById("mobile-nav");
+    menuBtn.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("hidden") === false;
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    const form = document.getElementById("calc-form");
+    const scheme = document.getElementById("scheme");
+    const results = document.getElementById("results");
+    const errorBox = document.getElementById("form-error");
+    const reserveInput = document.getElementById("reserve");
+    const reserveRange = document.getElementById("reserve-range");
+
+    const areaFormat = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const intFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
+
+    function parseNum(raw) {
+      const source = String(raw ?? "").trim().replace(/\s+/g, "").replace(/,/g, ".");
+      if (!source || source === "-" || source === "." || source === "-.") return null;
+      if (!/^-?\d+(\.\d*)?$|^-?\.\d+$/.test(source)) return null;
+      const value = Number(source);
+      return Number.isFinite(value) ? value : null;
+    }
+
+    function checked(name) {
+      return form.querySelector(`input[name="${name}"]:checked`).value;
+    }
+
+    function money(value) {
+      const digits = Math.abs(value - Math.round(value)) < 0.001 ? 0 : 2;
+      return new Intl.NumberFormat("ru-RU", {
+        style: "currency",
+        currency: "RUB",
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      }).format(value);
+    }
+
+    function num(value) {
+      return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(value);
+    }
+
+    function kg(value) {
+      const digits = value >= 20 ? 1 : 2;
+      return new Intl.NumberFormat("ru-RU", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      }).format(value);
+    }
+
+    function ceilUnits(value) {
+      if (!Number.isFinite(value) || value <= 0) return 0;
+      return Math.ceil(value - 1e-9);
+    }
+
+    function readState() {
+      const mode = checked("mode");
+      const layout = checked("layout");
+      const length = mode === "floor"
+        ? parseNum(document.getElementById("floor-length").value)
+        : parseNum(document.getElementById("wall-perimeter").value);
+      const width = mode === "floor"
+        ? parseNum(document.getElementById("floor-width").value)
+        : parseNum(document.getElementById("wall-height").value);
+      const openingsRaw = document.getElementById("openings").value.trim();
+      const openings = mode === "floor" ? 0 : (openingsRaw === "" ? 0 : parseNum(openingsRaw));
+      const tileL = parseNum(document.getElementById("tile-length").value);
+      const tileW = parseNum(document.getElementById("tile-width").value);
+      const pack = parseNum(document.getElementById("pack").value);
+      const joint = parseNum(document.getElementById("joint").value);
+      const thickness = parseNum(document.getElementById("thickness").value);
+      const reserve = layout === "straight" ? 10 : layout === "diagonal" ? 15 : parseNum(reserveInput.value);
+      const priceRaw = document.getElementById("price").value.trim();
+      const price = priceRaw === "" ? null : parseNum(priceRaw);
+      return {
+        mode, layout, length, width, openings, tileL, tileW, pack, joint, thickness, reserve,
+        price, priceMode: checked("price-mode"), priceRaw
+      };
+    }
+
+    function validate(state) {
+      if (state.length === null || state.width === null || state.openings === null) return "Проверьте размеры: нужна цифра, точка или запятая.";
+      if (state.length <= 0 || state.width <= 0) return "Длина и ширина (или периметр и высота) должны быть больше нуля.";
+      if (state.openings < 0) return "Площадь проёмов не может быть отрицательной.";
+      if (state.tileL === null || state.tileW === null || state.tileL <= 0 || state.tileW <= 0) return "Укажите длину и ширину плитки в сантиметрах.";
+      if (state.pack === null || state.pack <= 0) return "В упаковке должна быть хотя бы одна плитка.";
+      if (state.joint === null || state.joint < 0 || state.thickness === null || state.thickness <= 0) return "Проверьте шов и толщину плитки.";
+      if (state.reserve === null || state.reserve < 0 || state.reserve > 100) return "Запас укажите числом от 0 до 100%.";
+      if (state.priceRaw !== "" && (state.price === null || state.price < 0)) return "Цену введите числом или оставьте поле пустым.";
+      return "";
+    }
+
+    function calculate(state) {
+      const gross = state.length * state.width;
+      const net = Math.max(0, gross - state.openings);
+      const withReserve = net * (1 + state.reserve / 100);
+      const tileArea = (state.tileL / 100) * (state.tileW / 100);
+      const tiles = tileArea > 0 ? ceilUnits(withReserve / tileArea) : 0;
+      const packs = state.pack > 0 ? ceilUnits(tiles / state.pack) : 0;
+      const glue = net * 4.5;
+      const sidesMmA = state.tileL * 10;
+      const sidesMmB = state.tileW * 10;
+      const groutPerM2 = ((sidesMmA + sidesMmB) / (sidesMmA * sidesMmB)) * state.thickness * state.joint * 1.6;
+      const grout = groutPerM2 * net;
+      let total = null;
+      let totalNote = "Цена не указана";
+      if (state.price !== null) {
+        if (state.priceMode === "pack") {
+          total = packs * state.price;
+          totalNote = `${intFormat.format(packs)} упак. × ${money(state.price)}`;
+        } else {
+          total = withReserve * state.price;
+          totalNote = `${areaFormat.format(withReserve)} м² × ${money(state.price)}`;
+        }
+      }
+      return { gross, net, withReserve, tiles, packs, glue, grout, total, totalNote, overcut: state.openings > gross };
+    }
+
+    function drawScheme(state, result) {
+      const width = 640;
+      const height = 380;
+      const pad = 28;
+      const roomL = state.length;
+      const roomW = state.width;
+      const maxW = width - pad * 2;
+      const maxH = height - pad * 2 - 18;
+      const scale = Math.min(maxW / roomL, maxH / roomW);
+      const rw = roomL * scale;
+      const rh = roomW * scale;
+      const x = (width - rw) / 2;
+      const y = 18 + (maxH - rh) / 2;
+      const diagonal = state.layout === "diagonal";
+      let stepX = Math.max((state.tileL / 100) * scale, 1);
+      let stepY = Math.max((state.tileW / 100) * scale, 1);
+      if (rw / stepX > 46) stepX = rw / 46;
+      if (rh / stepY > 46) stepY = rh / 46;
+
+      const lines = [];
+      if (!diagonal) {
+        for (let px = x; px <= x + rw + 0.2; px += stepX) lines.push(`M${px.toFixed(2)} ${y.toFixed(2)} V${(y + rh).toFixed(2)}`);
+        for (let py = y; py <= y + rh + 0.2; py += stepY) lines.push(`M${x.toFixed(2)} ${py.toFixed(2)} H${(x + rw).toFixed(2)}`);
+      } else {
+        const span = Math.hypot(rw, rh);
+        const step = Math.max((stepX + stepY) / 2, 8);
+        const cx = x + rw / 2;
+        const cy = y + rh / 2;
+        const left = cx - span;
+        const top = cy - span;
+        for (let px = left; px <= left + span * 2; px += step) lines.push(`M${px.toFixed(2)} ${top.toFixed(2)} V${(top + span * 2).toFixed(2)}`);
+        for (let py = top; py <= top + span * 2; py += step) lines.push(`M${left.toFixed(2)} ${py.toFixed(2)} H${(left + span * 2).toFixed(2)}`);
+      }
+
+      let opening = "";
+      if (state.mode === "walls" && state.openings > 0 && result.gross > 0) {
+        const ratio = Math.min(1, state.openings / result.gross);
+        const areaPx = ratio * rw * rh;
+        let oh = rh * (state.mode === "walls" ? 0.7 : 0.48);
+        let ow = oh > 0 ? areaPx / oh : 0;
+        if (ow > rw * 0.78) {
+          ow = rw * 0.78;
+          oh = ow > 0 ? areaPx / ow : 0;
+        }
+        if (oh > rh * 0.88) oh = rh * 0.88;
+        const ox = x + (rw - ow) / 2;
+        const oy = y + rh - oh;
+        opening = `<rect x="${ox.toFixed(2)}" y="${oy.toFixed(2)}" width="${Math.max(ow, 0).toFixed(2)}" height="${Math.max(oh, 0).toFixed(2)}" fill="url(#hatch)" stroke="#F97316" stroke-width="2"></rect>`;
+      }
+
+      const transform = diagonal
+        ? `transform="rotate(45 ${ (x + rw / 2).toFixed(2) } ${ (y + rh / 2).toFixed(2) })"`
+        : "";
+      const title = state.mode === "floor" ? "Схема пола с сеткой плитки" : "Развёртка стен с сеткой плитки";
+
+      scheme.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full" role="img" aria-label="${title}">
+          <defs>
+            <clipPath id="room-clip"><rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${rw.toFixed(2)}" height="${rh.toFixed(2)}" rx="10"></rect></clipPath>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="8" height="8" fill="#fff"></rect>
+              <path d="M0 0 H8" stroke="#FDBA74" stroke-width="3"></path>
+            </pattern>
+          </defs>
+          <rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${rw.toFixed(2)}" height="${rh.toFixed(2)}" rx="10" fill="#fff" stroke="#E4E8EF" stroke-width="2"></rect>
+          <g clip-path="url(#room-clip)">
+            <g ${transform}>
+              <path d="${lines.join(" ")}" fill="none" stroke="#1E3A8A" stroke-opacity="0.28" stroke-width="1.15"></path>
+            </g>
+          </g>
+          ${opening}
+        </svg>`;
+    }
+
+    function card(label, value, note, wide) {
+      return `<div class="${wide ? "col-span-2" : ""} rounded-2xl bg-canvas px-4 py-3">
+        <dt class="text-sm text-slate-500">${label}</dt>
+        <dd class="mt-1 text-2xl font-extrabold tracking-tight text-brandink">${value}</dd>
+        ${note ? `<dd class="mt-1 text-xs font-semibold text-slate-500">${note}</dd>` : ""}
+      </div>`;
+    }
+
+    function render() {
+      const state = readState();
+      document.querySelectorAll("[data-for-mode]").forEach((node) => {
+        node.classList.toggle("!hidden", node.dataset.forMode !== state.mode);
+      });
+      const openingsField = document.getElementById("openings-field");
+      const openingsInput = document.getElementById("openings");
+      if (state.mode === "floor") {
+        openingsField.classList.add("hidden");
+        if (openingsInput.value !== "0") openingsInput.value = "0";
+      } else {
+        openingsField.classList.remove("hidden");
+      }
+      document.getElementById("custom-reserve").classList.toggle("hidden", state.layout !== "custom");
+
+      const layoutName = state.layout === "straight" ? "Прямая" : state.layout === "diagonal" ? "Диагональ" : "Свой процент";
+      const reserveLabel = state.reserve === null ? "—" : `${num(state.reserve)}%`;
+      document.getElementById("scheme-label").textContent = `${layoutName} · ${reserveLabel}`;
+
+      const message = validate(state);
+      errorBox.classList.toggle("hidden", !message);
+      errorBox.textContent = message;
+      if (message) {
+        scheme.innerHTML = `<div class="grid min-h-48 place-items-center px-6 py-10 text-center text-sm font-semibold text-slate-500">Схема появится, когда размеры будут числами больше нуля.</div>`;
+        results.innerHTML = card("Смета", "—", "Исправьте подсвеченное сообщение слева", true);
+        document.getElementById("scheme-caption").textContent = "Сетка строится по введённым размерам комнаты и плитки.";
+        return;
+      }
+
+      const result = calculate(state);
+      drawScheme(state, result);
+      const dimNote = state.mode === "floor"
+        ? `Пол ${areaFormat.format(state.length)} × ${areaFormat.format(state.width)} м`
+        : `Стены: периметр ${areaFormat.format(state.length)} м, высота ${areaFormat.format(state.width)} м`;
+      document.getElementById("scheme-caption").textContent = state.mode === "floor"
+        ? `${dimNote}.`
+        : result.overcut
+          ? `${dimNote}. Проёмы больше площади помещения, чистая площадь равна нулю.`
+          : `${dimNote}. Оранжевая штриховка — вычитаемые проёмы.`;
+
+      const totalValue = result.total === null ? "—" : money(result.total);
+      results.innerHTML = [
+        card("Чистая площадь", `${areaFormat.format(result.net)} м²`, result.overcut ? "проёмы перекрыли всю площадь" : `было ${areaFormat.format(result.gross)} м²`),
+        card("С запасом", `${areaFormat.format(result.withReserve)} м²`, `запас ${num(state.reserve)}%`),
+        card("Плиток", intFormat.format(result.tiles), "округление вверх"),
+        card("Упаковок", intFormat.format(result.packs), `${num(state.pack)} шт. в упаковке`),
+        card("Клей", `${kg(result.glue)} кг`, "4,5 кг на 1 м² чистой площади"),
+        card("Затирка", `${kg(result.grout)} кг`, `шов ${num(state.joint)} мм, толщина ${num(state.thickness)} мм`),
+        card("Итого", totalValue, result.totalNote, true)
+      ].join("");
+    }
+
+    reserveRange.addEventListener("input", () => {
+      reserveInput.value = reserveRange.value.replace(".", ",");
+      render();
+    });
+    reserveInput.addEventListener("input", () => {
+      const value = parseNum(reserveInput.value);
+      if (value !== null) reserveRange.value = String(Math.min(30, Math.max(0, value)));
+    });
+    function readTransferredRoom() {
+      const params = new URLSearchParams(location.search);
+      const fromUrl = {
+        length: Number(params.get("l")),
+        width: Number(params.get("w")),
+        height: Number(params.get("h"))
+      };
+      if (fromUrl.length > 0 && fromUrl.width > 0) return fromUrl;
+      try {
+        const saved = JSON.parse(localStorage.getItem("smetadom-room") || "null");
+        if (saved && saved.length > 0 && saved.width > 0) return saved;
+      } catch (error) {}
+      return null;
+    }
+
+    function comma(value) {
+      return String(Math.round(value * 1000) / 1000).replace(".", ",");
+    }
+
+    function applyTransferredRoom() {
+      const room = readTransferredRoom();
+      if (!room) return;
+      const floorMode = form.querySelector('input[name="mode"][value="floor"]');
+      if (floorMode) floorMode.checked = true;
+      document.getElementById("floor-length").value = comma(room.length);
+      document.getElementById("floor-width").value = comma(room.width);
+      document.getElementById("wall-perimeter").value = comma(2 * (room.length + room.width));
+      if (room.height > 0) document.getElementById("wall-height").value = comma(room.height);
+      document.getElementById("openings").value = "0";
+    }
+
+    form.addEventListener("input", render);
+    form.addEventListener("change", render);
+    function receiptHtml(title, params, rows, total, showSum) {
+      const date = new Date().toLocaleDateString("ru-RU");
+      const paramHtml = params.map((item) => `<tr><td>${item[0]}</td><td>${item[1]}</td></tr>`).join("");
+      const rowHtml = rows.map((row) => `<tr><td>${row[0]}</td><td class="num">${row[1]}</td><td>${row[2]}</td>${showSum ? `<td class="num">${row[3] || "—"}</td>` : ""}</tr>`).join("");
+      const sumHead = showSum ? `<th class="num">Сумма</th>` : "";
+      const sumFoot = showSum ? `<td class="num">${total}</td>` : "";
+      return `<div class="print-head"><div><div class="print-brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1E3A8A" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.2"></rect><rect x="13" y="3" width="8" height="8" rx="1.2"></rect><rect x="3" y="13" width="8" height="8" rx="1.2"></rect><rect x="13" y="13" width="8" height="8" rx="1.2"></rect></svg>СметаДом</div><h1>${title}</h1></div><div>Дата расчёта<br><strong>${date}</strong></div></div><h2>Исходные параметры</h2><table class="print-params"><thead><tr><th>Параметр</th><th>Значение</th></tr></thead><tbody>${paramHtml}</tbody></table><h2>Спецификация материалов и бюджет</h2><table><thead><tr><th>Наименование</th><th class="num">Количество</th><th>Ед. измерения</th>${sumHead}</tr></thead><tbody>${rowHtml}</tbody><tfoot><tr><td colspan="3">Итого</td>${sumFoot}</tr></tfoot></table><p class="print-foot">Расчёт выполнен на сайте СметаДом. Рекомендуется сверять расход с инструкцией производителя.</p>`;
+    }
+
+    function fillPrintReceipt() {
+      const receipt = document.getElementById("print-receipt");
+      const state = readState();
+      const message = validate(state);
+      if (message) {
+        receipt.innerHTML = receiptHtml("Калькулятор плитки", [["Статус", "Расчёт не завершён"]], [["Проверьте исходные данные", "—", "—", "—"]], "—", false);
+        return;
+      }
+      const result = calculate(state);
+      const layoutName = state.layout === "straight" ? "Прямая" : state.layout === "diagonal" ? "Диагональ" : "Свой процент";
+      const params = [
+        ["Режим", state.mode === "floor" ? "Пол" : "Стены"],
+        [state.mode === "floor" ? "Длина" : "Периметр", `${num(state.length)} м`],
+        [state.mode === "floor" ? "Ширина" : "Высота", `${num(state.width)} м`]
+      ];
+      if (state.mode === "walls") params.push(["Проёмы", `${num(state.openings)} м²`]);
+      params.push(
+        ["Плитка", `${num(state.tileL)} × ${num(state.tileW)} см`],
+        ["В упаковке", `${num(state.pack)} шт.`],
+        ["Раскладка", `${layoutName}, запас ${num(state.reserve)}%`],
+        ["Шов / толщина", `${num(state.joint)} / ${num(state.thickness)} мм`]
+      );
+      const tileSum = state.price !== null && state.priceMode === "m2" ? money(result.total) : "—";
+      const packSum = state.price !== null && state.priceMode === "pack" ? money(result.total) : "—";
+      receipt.innerHTML = receiptHtml("Калькулятор плитки", params, [
+        ["Плитка", intFormat.format(result.tiles), "шт.", tileSum],
+        ["Упаковки", intFormat.format(result.packs), "упак.", packSum],
+        ["Площадь с запасом", areaFormat.format(result.withReserve), "м²", "—"],
+        ["Плиточный клей", kg(result.glue), "кг", "—"],
+        ["Затирка", kg(result.grout), "кг", "—"]
+      ], result.total === null ? "—" : money(result.total), result.total !== null);
+    }
+
+    document.getElementById("print-btn").addEventListener("click", () => {
+      fillPrintReceipt();
+      window.print();
+    });
+    window.addEventListener("beforeprint", fillPrintReceipt);
+    document.getElementById("clear-btn").addEventListener("click", () => {
+      form.querySelectorAll("input").forEach((input) => {
+        if (input.type === "radio" || input.type === "checkbox") return;
+        if (input.type === "range") {
+          input.value = Number(input.min) > 0 ? input.min : "0";
+          return;
+        }
+        input.value = "0";
+      });
+      render();
+    });
+    applyTransferredRoom();
+    render();
+  </script>
+</body>
+</html>
