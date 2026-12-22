@@ -143,25 +143,22 @@
           </div>
           <dl class="mt-10 grid grid-cols-3 gap-3 max-w-lg">
             <div class="rounded-2xl border border-line bg-white px-3 py-3">
-              <dt class="text-xs text-slate-500">Запас</dt>
-              <dd class="mt-1 text-lg font-extrabold text-brandink">10–15%</dd>
+              <dt class="text-xs text-slate-500">Разделов</dt>
+              <dd class="mt-1 text-lg font-extrabold text-brandink">6 расчётов</dd>
             </div>
             <div class="rounded-2xl border border-line bg-white px-3 py-3">
-              <dt class="text-xs text-slate-500">Клей</dt>
-              <dd class="mt-1 text-lg font-extrabold text-brandink">4,5 кг/м²</dd>
+              <dt class="text-xs text-slate-500">Смета и PDF</dt>
+              <dd class="mt-1 text-lg font-extrabold text-brandink">на 1 лист А4</dd>
             </div>
             <div class="rounded-2xl border border-line bg-white px-3 py-3">
-              <dt class="text-xs text-slate-500">Округление</dt>
-              <dd class="mt-1 text-lg font-extrabold text-brandink">вверх</dd>
+              <dt class="text-xs text-slate-500">Точность</dt>
+              <dd class="mt-1 text-lg font-extrabold text-brandink">с учётом запаса</dd>
             </div>
           </dl>
         </div>
 
         <div class="rounded-[28px] border border-line bg-white p-5 shadow-card sm:p-7">
-          <div class="mb-4 flex items-center justify-between gap-3">
-            <p class="text-sm font-bold text-brandink">Быстрый расчёт комнаты</p>
-            <span class="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-accent">один ввод</span>
-          </div>
+          <p class="mb-4 text-sm font-bold text-brandink">Быстрый расчёт комнаты</p>
           <div class="grid grid-cols-3 gap-2">
             <label class="block">
               <span class="mb-1 block text-xs font-bold text-slate-500">Длина, м</span>
@@ -176,7 +173,7 @@
               <input id="quick-height" class="w-full rounded-xl border border-line px-3 py-2.5 text-base font-extrabold text-brandink outline-none focus:border-brand" inputmode="decimal" value="2,7">
             </label>
           </div>
-          <svg id="quick-scheme" viewBox="0 0 320 150" class="mt-4 w-full rounded-2xl bg-canvas" role="img" aria-label="Схема комнаты"></svg>
+          <svg id="quick-scheme" viewBox="0 0 320 168" class="mt-4 w-full rounded-2xl bg-canvas" role="img" aria-label="Схема комнаты с длиной и шириной"></svg>
           <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
             <div class="rounded-2xl bg-canvas px-4 py-3">
               <p class="text-slate-500">Площадь пола</p>
@@ -188,13 +185,14 @@
             </div>
           </div>
           <p id="quick-error" class="mt-3 hidden text-sm font-semibold text-orange-800" role="alert"></p>
-          <div class="mt-4 grid gap-2">
-            <a id="pass-plitka" class="pass-link rounded-xl bg-accent px-4 py-3 text-center text-sm font-bold text-white hover:bg-orange-600" href="plitka.html">Передать эту площадь в Плитку</a>
-            <a id="pass-laminat" class="pass-link rounded-xl border border-line px-4 py-3 text-center text-sm font-bold text-brandink hover:border-brand/30" href="laminat.html">Передать эту площадь в Ламинат</a>
-            <a id="pass-oboi" class="pass-link rounded-xl border border-line px-4 py-3 text-center text-sm font-bold text-brandink hover:border-brand/30" href="oboi.html">Передать эту площадь в Обои</a>
-            <a id="pass-shtukaturka" class="pass-link rounded-xl border border-line px-4 py-3 text-center text-sm font-bold text-brandink hover:border-brand/30" href="shtukaturka.html">Передать эту площадь в Штукатурку</a>
-            <a id="pass-shpatlevka" class="pass-link rounded-xl border border-line px-4 py-3 text-center text-sm font-bold text-brandink hover:border-brand/30" href="shpatlevka.html">Передать эту площадь в Шпатлёвку</a>
-            <a id="pass-kraska" class="pass-link rounded-xl border border-line px-4 py-3 text-center text-sm font-bold text-brandink hover:border-brand/30" href="kraska.html">Передать эту площадь в Краску</a>
+          <p class="mt-4 text-sm font-bold text-brandink">Передать размеры комнаты в расчёт:</p>
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <a id="pass-plitka" class="pass-link rounded-xl border border-line bg-white px-3 py-2.5 text-center text-sm font-bold text-brandink transition duration-200 hover:border-brand/25 hover:bg-blue-50 hover:text-brand" href="plitka.html">Плитка</a>
+            <a id="pass-laminat" class="pass-link rounded-xl border border-line bg-white px-3 py-2.5 text-center text-sm font-bold text-brandink transition duration-200 hover:border-brand/25 hover:bg-blue-50 hover:text-brand" href="laminat.html">Ламинат</a>
+            <a id="pass-oboi" class="pass-link rounded-xl border border-line bg-white px-3 py-2.5 text-center text-sm font-bold text-brandink transition duration-200 hover:border-brand/25 hover:bg-blue-50 hover:text-brand" href="oboi.html">Обои</a>
+            <a id="pass-shtukaturka" class="pass-link rounded-xl border border-line bg-white px-3 py-2.5 text-center text-sm font-bold text-brandink transition duration-200 hover:border-brand/25 hover:bg-blue-50 hover:text-brand" href="shtukaturka.html">Штукатурка</a>
+            <a id="pass-shpatlevka" class="pass-link rounded-xl border border-line bg-white px-3 py-2.5 text-center text-sm font-bold text-brandink transition duration-200 hover:border-brand/25 hover:bg-blue-50 hover:text-brand" href="shpatlevka.html">Шпатлёвка</a>
+            <a id="pass-kraska" class="pass-link rounded-xl border border-line bg-white px-3 py-2.5 text-center text-sm font-bold text-brandink transition duration-200 hover:border-brand/25 hover:bg-blue-50 hover:text-brand" href="kraska.html">Краска</a>
           </div>
         </div>
       </div>
@@ -209,72 +207,54 @@
       </div>
       <div class="grid gap-4 sm:grid-cols-2">
         <a href="plitka.html" class="group rounded-3xl border border-line bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-brand/20">
-          <div class="flex items-start justify-between gap-4">
-            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white">
               <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"></rect></svg>
-            </span>
-            <span class="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-accent">Готово</span>
-          </div>
+          </span>
           <h3 class="mt-5 text-xl font-extrabold text-brandink">Плитка</h3>
           <p class="mt-2 text-slate-600">Пол или стены с вычетом проёмов. Прямая и диагональная укладка, клей, затирка и упаковки.</p>
           <p class="mt-4 text-sm font-bold text-brand group-hover:text-accent">Открыть калькулятор →</p>
         </a>
 
         <a href="laminat.html" class="group rounded-3xl border border-line bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-brand/20">
-          <div class="flex items-start justify-between gap-4">
-            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white">
               <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 8h16M4 12h16M4 16h16"></path><rect x="3" y="5" width="18" height="14" rx="2"></rect></svg>
-            </span>
-            <span class="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-accent">Готово</span>
-          </div>
+          </span>
           <h3 class="mt-5 text-xl font-extrabold text-brandink">Ламинат</h3>
           <p class="mt-2 text-slate-600">Ламинат и кварцвинил: запас на укладку, упаковки, подложка и плинтус по периметру.</p>
           <p class="mt-4 text-sm font-bold text-brand group-hover:text-accent">Открыть калькулятор →</p>
         </a>
 
         <a href="oboi.html" class="group rounded-3xl border border-line bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-brand/20">
-          <div class="flex items-start justify-between gap-4">
-            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white">
               <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h8a2 2 0 0 1 2 2v16l-6-3-6 3V5a2 2 0 0 1 2-2z"></path></svg>
-            </span>
-            <span class="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-accent">Готово</span>
-          </div>
+          </span>
           <h3 class="mt-5 text-xl font-extrabold text-brandink">Обои</h3>
           <p class="mt-2 text-slate-600">Периметр, высота, раппорт и число рулонов с учётом окон и дверей.</p>
           <p class="mt-4 text-sm font-bold text-brand group-hover:text-accent">Открыть калькулятор →</p>
         </a>
 
         <a href="shtukaturka.html" class="group rounded-3xl border border-line bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-brand/20">
-          <div class="flex items-start justify-between gap-4">
-            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white">
               <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 18c3-6 5-9 8-9s5 3 8 9"></path><path d="M3 18h18"></path><path d="M8 6h8"></path></svg>
-            </span>
-            <span class="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-accent">Готово</span>
-          </div>
+          </span>
           <h3 class="mt-5 text-xl font-extrabold text-brandink">Штукатурка</h3>
           <p class="mt-2 text-slate-600">Толщина слоя, расход смеси на квадратный метр и число мешков на стены.</p>
           <p class="mt-4 text-sm font-bold text-brand group-hover:text-accent">Открыть калькулятор →</p>
         </a>
 
         <a href="shpatlevka.html" class="group rounded-3xl border border-line bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-brand/20">
-          <div class="flex items-start justify-between gap-4">
-            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white">
               <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16h16"></path><path d="M7 16V8l5-3 5 3v8"></path><path d="M9 11h6"></path></svg>
-            </span>
-            <span class="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-accent">Готово</span>
-          </div>
+          </span>
           <h3 class="mt-5 text-xl font-extrabold text-brandink">Шпатлёвка</h3>
           <p class="mt-2 text-slate-600">Толщина слоя, расход гипсовой, полимерной или готовой смеси и число упаковок.</p>
           <p class="mt-4 text-sm font-bold text-brand group-hover:text-accent">Открыть калькулятор →</p>
         </a>
 
         <a href="kraska.html" class="group rounded-3xl border border-line bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-brand/20">
-          <div class="flex items-start justify-between gap-4">
-            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand text-white">
               <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 4h8v5H8z"></path><path d="M7 9h10v11H7z"></path><path d="M10 13h4"></path></svg>
-            </span>
-            <span class="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-accent">Готово</span>
-          </div>
+          </span>
           <h3 class="mt-5 text-xl font-extrabold text-brandink">Краска</h3>
           <p class="mt-2 text-slate-600">Интерьерная краска или грунтовка: слои, запас 5% и число банок или канистр.</p>
           <p class="mt-4 text-sm font-bold text-brand group-hover:text-accent">Открыть калькулятор →</p>
@@ -395,17 +375,21 @@
     }
 
     function drawQuickScheme(length, width) {
-      const maxW = 260;
-      const maxH = 110;
+      const maxW = 214;
+      const maxH = 100;
       const scale = Math.min(maxW / length, maxH / width);
       const rw = length * scale;
       const rh = width * scale;
-      const x = (320 - rw) / 2;
-      const y = (150 - rh) / 2;
+      const x = 62 + (220 - rw) / 2;
+      const y = 14 + (108 - rh) / 2;
+      const lengthLabel = `${areaFormat.format(length)} м`;
+      const widthLabel = `${areaFormat.format(width)} м`;
+      const widthX = x - 20;
+      const widthY = y + rh / 2;
       document.getElementById("quick-scheme").innerHTML = `
-        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="10" fill="#fff" stroke="#1E3A8A" stroke-width="2"></rect>
-        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.min(36, rw / 3).toFixed(1)}" height="${Math.min(28, rh / 3).toFixed(1)}" fill="#1E3A8A" opacity=".9"></rect>
-        <rect x="${(x + rw - Math.min(48, rw / 2)).toFixed(1)}" y="${(y + rh - 16).toFixed(1)}" width="${Math.min(48, rw / 2).toFixed(1)}" height="16" fill="#F97316" opacity=".9"></rect>`;
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="8" fill="#fff" stroke="#1E3A8A" stroke-width="2"></rect>
+        <text x="${(x + rw / 2).toFixed(1)}" y="${(y + rh + 20).toFixed(1)}" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="700" font-family="Manrope, sans-serif">${lengthLabel}</text>
+        <text x="${widthX.toFixed(1)}" y="${widthY.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#1E3A8A" font-size="12" font-weight="700" font-family="Manrope, sans-serif" transform="rotate(-90 ${widthX.toFixed(1)} ${widthY.toFixed(1)})">${widthLabel}</text>`;
     }
 
     function updateQuick() {
